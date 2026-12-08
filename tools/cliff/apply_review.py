@@ -45,6 +45,10 @@ for k in DROP:
     if out.pop(k, None): st['drop'] += 1
 for k in [k for k, o in out.items() if o[3] in ('조각', '불확실')]:
     del out[k]; st['frag'] += 1
+# 한국어 동음이의 뜻 — 번역 원고가 한국어 뜻을 열쇠로 쓰므로 서로 다른 낱말의 뜻이 같은 글자가 되지 않게 한다
+KO_FIX = {'កប់': '묻다(땅에)', 'ក្រណាត់': '천, 옷감', 'កប៉ាល់': '배(선박)', 'ពោះ': '배(몸)', 'ធ្មេញ': '이, 치아', 'ទាក់ទាញ': '끌다, 마음을 끌다', 'ជំងឺ': '병, 질병', 'ចម្ងាយ': '거리, 떨어진 정도', 'ផ្សារ': '시장, 장터'}
+for o in out.values():
+    if o[0] in KO_FIX: o[2] = KO_FIX[o[0]]
 with open(R / 'data/cliff/km_words_final.tsv', 'w', encoding='utf-8') as f:
     f.write('balanced순위\t크메르어\t품사\t뜻\t비고\n')
     for k in sorted(out): f.write('\t'.join([str(k)] + out[k]) + '\n')
