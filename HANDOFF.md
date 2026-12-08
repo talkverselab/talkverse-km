@@ -143,3 +143,10 @@ _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「�
 - **빌드 3(0.1.0+3) Zealot https://apps.talkverse.uk/Qqm4o/1153** — PC `km-0.1.0-3.apk`·`km-latest.apk`. 기기에서 켜 보지 않음. iOS 는 올리지 않음.
 - **글자 메뉴 검토**는 `~/talkverse/READY/km.md` 12-08 22:05 줄(태국어 틀을 쓰되 자음 2계열·모음 두 소리·다리 글자·성조 뺌 네 군데는 코드 고침).
 - 남은 것: 화면 찍기(줄 대기), 낱말 한글 독음, 낱말 카드 그림(없음), 회화 한글 독음·여자판, 글자 메뉴, 크메르 글꼴, iOS 빌드 3.
+
+## 12-08 23시 — 화면 컷 1차 · 빌드 4
+
+- 컷 23장 + sheet_1~3 + README: `~/talkverse/READY/shots/km/`. 찍는 법: `~/talkverse/READY/shots/wait_turn.sh km` 로 차례 → `xcrun simctl boot <UDID>`(iPhone 18 Pro 7F936BF0-…) → `xcrun simctl uninstall <UDID> com.talkverse.km` → `python3 tools/pane_shots.py <UDID> ~/talkverse/READY/shots/km integration_test/first_run_shots_test.dart` → `… integration_test/review_shots_test.dart` → 시뮬레이터 끄고 `wait_turn.sh km done` → PNG 를 JPG(긴 변 1,600)로. 모아 보기는 `/usr/bin/python3`(PIL 있음).
+- 컷에서 보고 고친 것(빌드 4): 장면 글의 `{name}` 채움(`Dialogue.sceneShown`), 태국 글자 엠블럼 เรียน → រៀន(프로필·커리큘럼·회화)·진행 탭 부제 → វឌ្ឍនភាព, 진행 탭의 언어감각·L0 줄과 배지 8개를 스위치(kKmGrammar·kKmBasics)에 묶음.
+- **빌드 4(0.1.0+4) Zealot https://apps.talkverse.uk/Qqm4o/1162** — PC `km-0.1.0-4.apk`·`km-latest.apk`.
+- 남은 화면 문제: 이용권 혜택 글(문법 3스텝·언어감각 S6·L2~L4·글자·발음·프로+OPI — 이 앱에 없음, 공용 문구라 uk 와 맞출 것), 회화 홈 단계 머리의 「R1·R2·R3」, 회화 홈의 빈 그림 칸·편 이모지가 모두 같음, 영어 화면에서 편 앱바 제목·낱말 메모가 한국어로 보인 것(찍기 테스트가 옛 편 객체를 쓴 탓일 수 있음 — 2차 컷에서 확인), 낱말 카드 그림·독음 없음. 2차 컷은 다시 줄을 서서.
