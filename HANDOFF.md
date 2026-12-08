@@ -113,3 +113,13 @@ _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「�
   - 검수 모델은 지적이 많고 고쳐도 되고 안 고쳐도 되는 말투 제안이 섞인다. 뜻·철자·낱말 선택이 분명히 나아지는 줄만 받았다.
 - 안 된 것: 절벽 낱말 목록이 없어 레벨별 낱말 통제·커버율은 재지 않았다(쉬운 말 위주로 썼을 뿐). 낱말 쪼개기 도구도 아직 없다. 한글 독음, 앱 자료(JSON) 반영, 음성, `written_by` 표시(c), `moss_pending`, CONV_DONE 도 아직.
 - 사람(원어민) 검수는 없었다. 크메르어는 검수 모델 하나만 거쳤다.
+
+## 12-08 밤 — 회화를 앱 자료로 · 태국어 메뉴 뺌 · 빌드 2 (uk 가 전한 다음 단계, 라오어와 같은 길)
+- **회화 150편이 앱에 들어감**: `/usr/bin/python3 tools/newconv/to_app.py` — 확정본 → `assets/data/dialogues/R1/friends`(L1 20) · `R2/love`(L2 30) · `R3/{travel,life,love,friends,work}`(L3 각 20). 태국어 편 301개와 `curriculum_th.json` 은 지움, 옛 스토리 `L1~L3.json` 은 비움, 커리큘럼 기본값 `assets/curriculum_km.json`(3단계). 무료 16편(L1 앞 10 + L2 첫 편 + L3 주제별 첫 편). `rd`(한글 독음)·`lemmas` 빈 칸, 표현은 그 턴의 note. 확정본을 고치면 이 도구를 다시 돌린다.
+- **서버 주소 th → km**(읽기만): 원고·그림·음성·커리큘럼·뜻풀이 묶음. 서버에 km 자료가 없으면 묶음 자료로 돈다(코드로만 확인 — 기기에서 켜 보지 않음). 저장 열쇠 `curriculum_plan_km`, 원고 폴더 `script_km`. 기기 음성 `km-KH`. 개인정보 주소는 `talkverse/th/privacy` 그대로.
+- **메뉴 스위치 `lib/core/khmer_scope.dart`**: kKmStory·Basics·Grammar·Words·Speaking·Extras + kKmFont·Reading·GenderHint·About, 전부 false. 남은 것 = 커리큘럼 카드 + 회화 + 진행·프로필. 내용이 크메르어로 바뀌는 메뉴부터 켠다.
+- 화면 문구 9개의 「태국어…」→「크메르어…」. 20개 언어 쪽은 기존 번역에서 언어 이름만 바꿔 넣은 것(새로 옮긴 것 아님). `pack_ui.py` 는 로컬 묶음만 쓴다.
+- 테스트 남은 실패 5개(라오어앱과 같음): curriculum_stage · curriculum_width · opi 권한 · tone_drill 기록 키 · tone_drill 자료.
+- **빌드 2(0.1.0+2, 565473e) Zealot https://apps.talkverse.uk/Qqm4o/1126** — PC `D:\OneDrive\app project\km\km-0.1.0-2.apk`·`km-latest.apk`, BUILD_DONE 적음. iOS 는 올리지 않음. 실제 기기·시뮬레이터에서 켜 보지 않았다 — 볼 곳: 퀵메뉴에 회화 하나만 남은 모양, 홈 인사말·엠블럼의 크메르 글자, 남은 태국 글자 장식(`thai_decor`)·「방콕」류 문구, 진행 화면의 낱말·성조 통계 칸, 기기에 km-KH 음성이 없을 때.
+- 새 회화의 20개 언어 뜻풀이(`content_tr/<코드>/newconv.json`)는 저장소에만 있다 — 앱 묶음·서버에는 안 들어감(`pack_content.py` 는 서버로 올리는 도구라 돌리지 않음). 한국어 화면이 아니면 회화 뜻이 한국어로 보인다.
+- uk 가 말한 남은 일: 절벽 낱말 한국어 뜻(크메르어 빈도표가 아직 없다 — 빈도표부터), 글자 메뉴를 태국어 화면 틀에 크메르 문자 자료만 바꿔 쓸 수 있는지 검토 → READY/km.md, 화면 찍기 줄.
