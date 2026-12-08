@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../core/khmer_scope.dart';
 import '../core/prefs.dart';
 import '../screens/l0_course_screen.dart';
 import '../screens/sense_course_screen.dart';
@@ -120,21 +121,22 @@ class Achieve {
     required int studyDays,
   }) {
     final areas = [
-      AchArea('sense', '🧠', '언어감각 익히기', senseDone, senseAll, '회'),
-      AchArea('l0', '🗣️', 'L0 자주 쓰는 문장', l0Done, l0Days, '일'),
+      // 언어감각·L0 문장은 크메르어 자료가 들어와 메뉴가 열릴 때만 센다(없는 메뉴의 진행 줄·배지를 보이지 않게)
+      if (kKmGrammar) AchArea('sense', '🧠', '언어감각 익히기', senseDone, senseAll, '회'),
+      if (kKmBasics) AchArea('l0', '🗣️', 'L0 자주 쓰는 문장', l0Done, l0Days, '일'),
       for (final e in dlg.entries)
         if (e.value.$2 > 0) AchArea('dlg_${e.key}', '💬', '${e.key} 회화', e.value.$1, e.value.$2, '편'),
     ];
     bool has(String k) => areas.any((a) => a.key == k && a.complete);
     final badges = [
-      AchBadge('sense1', '🧠', '감각의 시작', '언어감각 한 회 끝내기', senseDone >= 1),
-      AchBadge('sense10', '📖', '감각 열 걸음', '언어감각 10회 끝내기', senseDone >= 10),
-      AchBadge('sense', '🎓', '언어감각 완주', '언어감각을 모두 끝내기', has('sense')),
-      AchBadge('l0d1', '🌱', 'L0 첫날', 'L0 첫날 문장 끝내기', l0Done >= 1),
-      AchBadge('l0half', '🌿', 'L0 절반', 'L0 묶음을 절반 끝내기', l0Days > 0 && l0Done * 2 >= l0Days),
-      AchBadge('l0', '🌳', 'L0 완주', 'L0 문장을 끝까지 보기', has('l0')),
-      AchBadge('l0k50', '🖐️', '문장 50개', '아는 L0 문장 50개', l0Known >= 50),
-      AchBadge('l0k100', '💯', '문장 100개', '아는 L0 문장 100개', l0Known >= 100),
+      if (kKmGrammar) AchBadge('sense1', '🧠', '감각의 시작', '언어감각 한 회 끝내기', senseDone >= 1),
+      if (kKmGrammar) AchBadge('sense10', '📖', '감각 열 걸음', '언어감각 10회 끝내기', senseDone >= 10),
+      if (kKmGrammar) AchBadge('sense', '🎓', '언어감각 완주', '언어감각을 모두 끝내기', has('sense')),
+      if (kKmBasics) AchBadge('l0d1', '🌱', 'L0 첫날', 'L0 첫날 문장 끝내기', l0Done >= 1),
+      if (kKmBasics) AchBadge('l0half', '🌿', 'L0 절반', 'L0 묶음을 절반 끝내기', l0Days > 0 && l0Done * 2 >= l0Days),
+      if (kKmBasics) AchBadge('l0', '🌳', 'L0 완주', 'L0 문장을 끝까지 보기', has('l0')),
+      if (kKmBasics) AchBadge('l0k50', '🖐️', '문장 50개', '아는 L0 문장 50개', l0Known >= 50),
+      if (kKmBasics) AchBadge('l0k100', '💯', '문장 100개', '아는 L0 문장 100개', l0Known >= 100),
       AchBadge('dlg1', '💬', '첫 회화', '회화 한 편 끝까지 듣기', dlgDone >= 1),
       AchBadge('dlg10', '🗨️', '회화 10편', '회화 10편 끝까지 듣기', dlgDone >= 10),
       AchBadge('dlg30', '📗', '회화 30편', '회화 30편 끝까지 듣기', dlgDone >= 30),
@@ -146,7 +148,7 @@ class Achieve {
       AchBadge('streak3', '✨', '3일 연속', '3일 이어서 공부하기', streak >= 3),
       AchBadge('streak7', '🔥', '7일 연속', '7일 이어서 공부하기', streak >= 7),
       AchBadge('streak30', '🌟', '30일 연속', '30일 이어서 공부하기', streak >= 30),
-      AchBadge('all', '👑', '태국어 유니버스', '모든 갈래를 100% 채우기', areas.isNotEmpty && areas.every((a) => a.complete)),
+      AchBadge('all', '👑', '크메르어유니버스', '모든 갈래를 100% 채우기', areas.isNotEmpty && areas.every((a) => a.complete)),
     ];
     return AchSnapshot(areas, badges, streak, studyDays);
   }
