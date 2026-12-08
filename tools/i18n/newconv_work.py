@@ -52,6 +52,8 @@ def main():
     if cmd == 'merge':
         out = ROOT / f'data/i18n/content_tr/{code}'
         out.mkdir(parents=True, exist_ok=True)
+        old = out / 'newconv.json'  # 앞서 합친 조각은 남긴다(작업 폴더 build/ 가 지워져도 잃지 않게)
+        if old.exists(): merged = {**json.loads(old.read_text(encoding='utf-8')), **merged}
         (out / 'newconv.json').write_text(json.dumps(merged, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
 
 
