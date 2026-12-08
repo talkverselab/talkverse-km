@@ -1,12 +1,34 @@
 # 캄보디아어앱(km) HANDOFF
 
-_2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「타갈로그어 캄보디아어 세션 추가 … 저장소 새로 만들기 깃새로 만들기」). 아직 앱 코드는 없다. 사용자에게 할 일을 물어보는 중._
+_2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「타갈로그어 캄보디아어 세션 추가 … 저장소 새로 만들기 깃새로 만들기」). 12-08 사용자 결정: 소수언어 수준 · 라오어앱 복제 · 첫 빌드를 Zealot 과 TestFlight 에 올림._
 
 ## 세션·저장소
 - 폴더 `~/talkverse/km` · GitHub `talkverselab/talkverse-km`(공개, README 만 있음) · jhaha 계정 · screen `rc-km-lab` · 재시작 `~/logs/rc/start_km_lab.sh`(원격 제어 이름 「캄보디아어앱」).
 - 저장소 안에 CLAUDE.md 는 만들지 않는다. 운영 사실은 이 파일에 적는다.
 - 다른 언어 폴더(`~/talkverse/<코드>`)는 읽기만 한다.
 - 공개 저장소다. 비밀 값, 개인 정보, 말뭉치·책 본문, written_by 목록은 커밋하지 않는다.
+
+## 정해진 것 (사용자 12-08)
+- **범위 = 소수언어 수준**: 절벽 낱말 약 1,500 · 회화 150편 · L3 까지 · 내용 검수에 Gemini 단계. 회화 편 수 기준(L1·L2 몇 편씩)은 아직 묻지 않았다.
+- **바탕 = 라오어앱** `talkverse-lo` 9714863(그 바탕은 태국어앱 f70ca16). 그래서 화면 내용은 지금 전부 태국어다.
+- **첫 빌드를 Zealot 과 TestFlight 둘 다에 올린다.**
+
+## 앱 운영 사실
+- 이름: Dart 패키지 `khmer_universe` · applicationId·번들 ID `com.talkverse.km` · 폰 이름 「크메르어유니버스」 · 로그인 client_id `km`(통합 모드 `talkverse`) · 딥링크 `talkverse.km://auth` · 저장 접두 `km_` · 이용권 언어 `km`, 상품 `lang_km_*`(**스토어 미등록**).
+- Zealot 앱 이름 **「크메르어유니버스」**. **빌드 1(0.1.0+1, 커밋 bb48c18) https://apps.talkverse.uk/Qqm4o/1024 (2026-12-08)** — 태국어 내용 그대로. PC 백업 `D:\OneDrive\app project\km\km-latest.apk`, `~/talkverse/BUILD_DONE.tsv` 에 적음. 실제 기기에서 켜 보지는 않았다.
+- 빌드 차례: `flutter build apk --release --build-number=<이전+1>` → `~/bin/zealot-upload build/app/outputs/flutter-apk/app-release.apk "크메르어유니버스" -c "<한 줄>"` → PC 백업(scp) → BUILD_DONE.tsv → flutter clean. iOS 는 `bash tools/ios_release.sh`(다른 세션 xcodebuild 가 없을 때만, 레코드가 생긴 뒤 다시 올릴 때는 `--no-build`).
+- 서명: 키 파일 없음 → M6 debug 키 폴백(Doppler `ANDROID_DEBUG_KEYSTORE_B64`). 서명 키는 새로 만들지 않는다.
+- 아이콘: `/usr/bin/python3 ~/talkverse/branding/make_icon.py ខ --font "/System/Library/Fonts/Supplemental/Khmer Sangam MN.ttf" --index 0`(ខ្មែរ 의 첫 글자). uk 의 ICON_SPEC 표에 km 줄 추가를 알릴 것.
+- 로그인은 서버에 client_id `km`·`talkverse.km` 이 등록돼야 된다(uk, 운영 배포는 사용자가 uk 창에서 「배포해」).
+- GitHub Actions 워크플로는 없다(라오어가 뺀 상태를 물려받음).
+
+## 아직 태국어 그대로인 것
+- 화면 내용 전부(회화·낱말·글자표·성조연습·L0·언어감각·문법·말하기 시험·외래어), 글꼴(`thai_font.dart`), 사전(`thai_dict_service`), 기기 음성·음성 인식 `th-TH`, 화면 문구 속 「태국어」.
+- 서버 주소는 태국어 자리(`art/th`·`art/script/th`·`api/curriculum/th`·`api/script/th`)를 읽기만 한다. 크메르어 자료를 넣을 때 `km` 으로 돌린다.
+- 올리기 도구는 막혀 있다: `tools/script_publish.py`(PREFIX `script/km` + `KHMER_READY = False`), `tools/tts/pack.py`(맨 위 sys.exit), `tools/i18n/pack_content.py`(`script/km`). 시험 삼아 실행하지 않는다.
+- 화면 언어 목록(`lib/core/ui_lang.dart`)에 km 이 들어 있고 th 가 없다. 크메르어 내용이 들어갈 때 km 을 빼고 th 묶음을 만들어 넣는다.
+- `test/`·`integration_test/` 는 태국어 자료 기준이다(패키지 이름만 바꿈). `flutter analyze lib` 는 0건, `packages/talkverse_pitch/test` 오류는 바탕 앱에도 있던 것.
+- uk 가 라오어에 준 판정이 그대로 해당한다: 이 빌드는 TestFlight 내부 시험까지만이고 심사에는 못 낸다. 태국어가 보이는 메뉴는 숨겨야 한다(아직 안 함).
 
 ## 읽고 파악한 것
 - **크메르어의 위치**: 출시 43개국 가운데 동남아 11개국에 캄보디아가 들어 있다(`LAUNCH_COUNTRIES.md`). 화면 언어 목록에도 `km`(크메르어 번역)이 있다. 이것은 가르치는 언어로서의 km 앱과는 별개다. 가르치는 언어로서의 범위는 아직 정해지지 않았다.
@@ -42,29 +64,10 @@ _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「�
   - MOSS 지원은 미확인이다. 지원하지 않으면 `moss_pending/km.tsv` 의 까닭 칸에 `nomoss` 를 적는다.
 - **M6 디스크**: 여유 38GB(12-08). 복제·빌드를 하면 산출물을 바로 정리한다.
 
-## 사용자가 정할 것
-1. **범위**: 소수언어 수준으로 할지(절벽 약 1,500 · 회화 150편 · L3 까지 · Gemini 검수). 회화 편 수 기준도 정한다.
-2. **바탕 앱**:
-   - 태국어앱(th) — 라오어와 같은 방식. 글자표·글꼴·사전 구조가 가장 가깝다.
-   - 라오어앱(lo) — 이미 태국어를 복제해 소수언어용으로 손댄 상태다. 숨김 처리 같은 것을 물려받는다.
-   - 베트남어앱(vi) — 첫 출시 기준 앱이다.
-3. **이름·ID**(제안):
-   - 앱 이름 「크메르어유니버스」 또는 「캄보디아어유니버스」
-   - 번들 ID `com.talkverse.km`
-   - 상품 `lang_km_*`
-   - Zealot 앱 이름은 앱 이름과 같게 한다.
-4. **첫 빌드를 바로 올릴지**: Zealot 과 TestFlight 에 올릴지 정한다. iOS 로 올리려면 사용자가 App Store Connect 에 앱 레코드를 먼저 만들어야 한다.
-
-## 다음 할 일(사용자 답을 받은 뒤)
-1. 바탕 앱을 복제하고 이름·ID·저장 접두 `km_`·글꼴을 바꾼다.
-2. 서버 자리(art/script/curriculum)는 바탕 언어를 읽기만 한다. 올리기 도구는 막아 둔다.
-3. 바탕 언어 내용이 보이는 메뉴는 숨긴다.
-4. 빌드해서 Zealot 과 BUILD_DONE.tsv 에 올리고, uk 에 리뷰를 요청한다.
-5. 그다음 차례:
-   - 글자와 발음(자음 33·모음·계열)
-   - L0
-   - 절벽 약 1,500
-   - L1 회화(Claude 밑글 → Gemini 검수)
-   - 언어감각·문법
-   - 화면 문구
-   - 음성
+## 다음 할 일
+1. iOS: export 뒤 사용자가 App Store Connect 에 앱 레코드(이름 「크메르어유니버스」 · 한국어 · 번들 ID `com.talkverse.km` · SKU `km`)를 만들면 `bash tools/ios_release.sh --no-build` 로 올린다. 그때까지 `build/` 를 지우지 않는다.
+2. uk 에 한 번에 알린다: 빌드 주소 · 정체성 값 · 리뷰 · 서버 `km` 자리 · ICON_SPEC · 통합 앱 포함 여부. `READY/km.md` 9칸을 채운다.
+3. 태국어 내용이 보이는 메뉴를 숨긴다(성조연습은 크메르어에 해당 없음 — 계속 숨김).
+4. 내용을 바꾸는 차례: 글자와 발음(자음 33·모음·계열) → L0 → 절벽 약 1,500(낱말 쪼개기 도구 시험부터) → L1 회화(Claude 밑글 → Gemini 검수) → 언어감각·문법 → 화면 문구 → 음성.
+5. Gemini 크롬은 M4 에서 안 겹치는 포트로 켠다(쓰인 포트는 각 HANDOFF 에서 확인, 구글 로그인은 사용자).
+6. 라오어 세션이 쓴 차례 메모: `~/talkverse/lo/docs/NEW_LANG_START_MEMO.md`.
