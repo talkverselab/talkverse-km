@@ -7,7 +7,8 @@
 const bool kKmStory = false; // 학습 탭 · 홈 「오늘의 학습」 카드 · 복습(옛 스토리 L1~L3 턴)
 const bool kKmBasics = false; // L0 문장 · 문자와 발음 · 문자 · 성조 · 성조연습 · 바로 문장
 const bool kKmGrammar = false; // 문법 · 언어감각
-const bool kKmWords = false; // 절벽 단어 · 단어장
+const bool kKmCliffWords = true; // 절벽 단어(자주 쓰는 낱말 빈도표) — 2026-12-08 크메르어 자료(km_cliff_words.json)로 엶
+const bool kKmWords = false; // 단어장(주제별·중요 단어) — 태국어 자료
 const bool kKmSpeaking = false; // 문장 말하기 · OPI
 const bool kKmExtras = false; // 청크 검색 · 키보드연습 · 부록 · 내 코스
 const bool kKmFont = false; // 글꼴 고르기(프로필·회화 앱바) — 들어 있는 글꼴이 태국 글자용이다

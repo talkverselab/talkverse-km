@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HAN = re.compile('[가-힣ㄱ-ㅎㅏ-ㅣ]')
 PH = re.compile(r'\{[^{}]*\}')
+SKIP = {'dialogues.json', 'vocab.json', 'wordsets.json'}  # 라오어앱에서 딸려 온 태국어 내용 번역 — km 것이 아니다
 
 
 def ph_key(x):
@@ -32,6 +33,7 @@ def main():
         if not d.is_dir(): continue
         s, t, empty, han, ph = {}, [], 0, 0, 0
         for p in sorted(d.glob('*.json')):
+            if p.name in SKIP: continue
             for ko, tr in json.loads(p.read_text(encoding='utf-8')).items():
                 if ko in ui: continue
                 if not tr: empty += 1; continue

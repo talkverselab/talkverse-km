@@ -529,9 +529,9 @@ class _MenuGrid extends StatelessWidget {
         if (kCustomScriptLive)
           _MenuItem(label: tr('맞춤 회화 만들기'), sub: tr('주제·상황·레벨 → 나만의 1편 · 첫 편 무료'), emblem: '✨', color: AppColors.badges[7], builder: (_) => const CustomScriptScreen()),
       ]),
-      if (kKmWords) (tr('단어'), [
-        _MenuItem(label: tr('절벽 단어'), sub: tr('L0~L4 · 20어 단원'), emblem: 'คำ', color: AppColors.badges[8], builder: (_) => const WordFreqScreen()),
-        _MenuItem(label: tr('단어장'), sub: tr('주제별 · 중요 단어'), emblem: 'ศัพท์', color: AppColors.badges[5], builder: (_) => const VocabHubScreen()),
+      if (kKmCliffWords || kKmWords) (tr('단어'), [
+        _MenuItem(label: tr('절벽 단어'), sub: tr('L0~L4 · 20어 단원'), emblem: 'ពាក្យ', color: AppColors.badges[8], builder: (_) => const WordFreqScreen()),
+        if (kKmWords) _MenuItem(label: tr('단어장'), sub: tr('주제별 · 중요 단어'), emblem: 'ศัพท์', color: AppColors.badges[5], builder: (_) => const VocabHubScreen()),
       ]),
       if (kKmStory) (tr('복습'), [
         _MenuItem(label: tr('복습'), sub: 'Flashcard', emblem: 'ทวน', color: AppColors.badges[11], builder: (_) => const FlashcardScreen()),

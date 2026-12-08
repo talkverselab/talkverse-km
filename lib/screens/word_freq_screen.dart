@@ -14,7 +14,7 @@ import '../core/embed_env.dart';
 
 /// 절벽 단어 — 회화 빈도 1~2,000위를 절벽구간(R1~R5)별 **20어 단원**으로, 단어는 **네모 타일**로 보여 준다(사용자 지시 2026-11-07, 모든 언어앱 공통).
 /// 위 버튼 「절벽구간 단어만 / 회화 단어 포함」 — 포함이면 회화 전 편에 나오지만 2,000위 밖인 단어가 「회화」 구간으로 뒤에 붙는다.
-/// 빈도표와 회화 단어 목록은 assets/data/wordsets/th_cliff_words.json 에 따로 두고 화면에서만 합친다(tools/vocab_pipeline/build_cliff_words.py).
+/// 빈도표와 회화 단어 목록은 assets/data/wordsets/km_cliff_words.json 에 따로 두고 화면에서만 합친다(tools/vocab_pipeline/build_cliff_words.py).
 class WordFreqScreen extends StatefulWidget {
   const WordFreqScreen({super.key});
 
@@ -43,7 +43,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
   }
 
   Future<void> _load() async {
-    final j = json.decode(await tvBundle.loadString('assets/data/wordsets/th_cliff_words.json')) as Map<String, dynamic>;
+    final j = json.decode(await tvBundle.loadString('assets/data/wordsets/km_cliff_words.json')) as Map<String, dynamic>;
     WordEntry read(Map<String, dynamic> m, int rank, String region) =>
         WordEntry(rank: rank, word: m['w'] as String, reading: (m['rd'] as String?) ?? '', ko: (m['ko'] as String?) ?? '', region: region);
     final words = [
@@ -87,7 +87,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
           children: [
             Text(tr('절벽 단어'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
             const SizedBox(height: 2),
-            Text(trf('회화 빈도 {0}위 · {1}어 단원 · 탭하면 발음', ['1,423', kUnit]), style: const TextStyle(fontSize: 10, letterSpacing: 1)),
+            Text(trf('회화 빈도 {0}위 · {1}어 단원 · 탭하면 발음', [kWordCap, kUnit]), style: const TextStyle(fontSize: 10, letterSpacing: 1)),
           ],
         ),
       ),
@@ -100,7 +100,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
                   padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
                   child: Column(
                     children: [
-                      Row(
+                      if (_conv.isNotEmpty) Row(
                         children: [
                           _ModeButton(label: tr('절벽구간 단어만'), selected: !_withConv, onTap: () => _setMode(false)),
                           const SizedBox(width: 8),
@@ -271,7 +271,7 @@ class _WordTile extends StatelessWidget {
                   child: Text(w.word, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.khram)),
                 ),
                 if (w.ko.isNotEmpty)
-                  Text(w.ko, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: AppColors.khramLight)),
+                  Text(tr(w.ko), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: AppColors.khramLight)),
               ],
             );
           },

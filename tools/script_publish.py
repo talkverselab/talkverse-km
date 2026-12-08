@@ -6,6 +6,7 @@
 
   python3 tools/script_publish.py             # 무엇이 바뀌었는지만 본다(아무것도 안 올림)
   python3 tools/script_publish.py --publish   # 턴 번호 잠금 검사 → 바뀐 파일을 R2 에 → index.json → 기준표 rev+1 (기준표는 커밋할 것)
+  python3 tools/script_publish.py --first     # 서버 자리가 비었을 때 한 번: 전부 올리고 같은 rev 로 목록
   python3 tools/script_publish.py --init      # 처음 한 번: 지금 상태를 rev 1 기준표로 찍고 index.json 만 올림
 
 서버: R2 `talkverse-art` 의 `script/th/<경로>` · 앱이 읽는 주소 `https://auth.talkverse.uk/art/script/th/<경로>`.
@@ -25,15 +26,16 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'assets/data'
 BASE = DATA / 'script_rev.json'
 BUCKET = 'talkverse-art'
-PREFIX = 'script/km'  # 크메르어 자리. 앱 자료가 아직 태국어라 크메르어 자료를 넣기 전에는 올리지 않는다(아래 KHMER_READY).
-KHMER_READY = False
+PREFIX = 'script/km'  # 크메르어 자리. 2026-12-08 사용자가 km 창에서 서버 올리기를 풀었다.
+KHMER_READY = True
 # 문법 파트도 원고처럼 — 언어감각(2026-11-19) + 문법 코스·어말조사(사용자 지시 2026-11-23 「DB 업데이트하면서 업뎃되게」)
 GRAMMAR = ('sense_course', 'lessons', 'sfp')
 AI_NAME = re.compile(r'claude|grok|gemini|chatgpt|openai', re.I)
 
 
 def current():
-    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))) + [str(DATA / f'grammar/{n}.json') for n in GRAMMAR] + [str(DATA / 'sentences/th_l0_sentences.json'), str(DATA / 'opi/practice_th.json')] + sorted(glob.glob(str(DATA / 'i18n/*.json')))
+    # 크메르어로 들어 있는 것만: 회화 편 + 화면 문구 묶음. 문법·L0 문장·말하기 시험은 아직 태국어 자료라 올리지 않는다.
+    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))) + sorted(glob.glob(str(DATA / 'i18n/*.json')))
     out = {}
     for p in paths:
         b = Path(p).read_bytes()
@@ -74,6 +76,14 @@ def main():
         print(f'기준표 rev 1 — 파일 {len(now)} · index.json 올림')
         return
     base = json.loads(BASE.read_text(encoding='utf-8'))
+    if '--first' in sys.argv:  # 서버 자리가 비어 있을 때 한 번: 지금 파일을 전부 올리고 같은 rev 로 목록을 찍는다(깔린 앱은 같은 rev 라 다시 받지 않음)
+        for p in sorted(now):
+            put(p, DATA / p)
+            print(f'  올림 {p}')
+        put_index(base['rev'], now)
+        write_base(base['rev'], now)
+        print(f'rev {base["rev"]} — 파일 {len(now)} 전부 올림')
+        return
     old = base['files']
     chg = sorted(p for p in now if p in old and old[p] != now[p])
     add = sorted(p for p in now if p not in old)
