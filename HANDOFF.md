@@ -25,7 +25,7 @@ _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「�
 ## 아직 태국어 그대로인 것
 - 화면 내용 전부(회화·낱말·글자표·성조연습·L0·언어감각·문법·말하기 시험·외래어), 글꼴(`thai_font.dart`), 사전(`thai_dict_service`), 기기 음성·음성 인식 `th-TH`, 화면 문구 속 「태국어」.
 - 서버 주소는 태국어 자리(`art/th`·`art/script/th`·`api/curriculum/th`·`api/script/th`)를 읽기만 한다. 크메르어 자료를 넣을 때 `km` 으로 돌린다.
-- 올리기 도구는 막혀 있다: `tools/script_publish.py`(PREFIX `script/km` + `KHMER_READY = False`), `tools/tts/pack.py`(맨 위 sys.exit), `tools/i18n/pack_content.py`(`script/km`). 시험 삼아 실행하지 않는다.
+- (12-08 밤 풀림) 사용자가 km 창에서 「서버 접근 영구 허용」 — `tools/script_publish.py`·`tools/i18n/pack_content.py` 는 km 자리로 올린다. `tools/tts/pack.py` 는 맨 위 sys.exit 그대로(크메르어 음성이 아직 없음).
 - 화면 언어 목록(`lib/core/ui_lang.dart`)에 km 이 들어 있고 th 가 없다. 크메르어 내용이 들어갈 때 km 을 빼고 th 묶음을 만들어 넣는다.
 - `test/`·`integration_test/` 는 태국어 자료 기준이다(패키지 이름만 바꿈). `flutter analyze lib` 는 0건, `packages/talkverse_pitch/test` 오류는 바탕 앱에도 있던 것.
 - uk 가 라오어에 준 판정이 그대로 해당한다: 이 빌드는 TestFlight 내부 시험까지만이고 심사에는 못 낸다. 태국어가 보이는 메뉴는 숨겨야 한다(아직 안 함).
@@ -131,3 +131,15 @@ _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「�
 - **정할 것(사용자)**: 기준을 plain(라오어와 같음, 웹·뉴스 말이 위쪽에 많음)으로 할지 balanced(구어를 더 침 — 회화 앱에 더 맞아 보임)로 할지. 정해질 때까지 한국어 뜻은 두 표 상위 1,500 의 합집합에 단다.
 - 믿기 어려운 점: 자막 구어는 번역 자막이라 실제 입말 말끝(ចាស·អ្ហ៎)이 낮게 나옴, 글자 하나짜리 낱말은 조각으로 보고 뺌, 1,500 근처에 조각(ឌី·អនុ·ការណ៍)·지명이 섞임 — 뜻을 달 때 거른다. 이름 뒤 낱말이 붙는 분절 오류(ដារ៉ាញ៉ាំ)가 있다.
 - **절벽 낱말 한국어 뜻(12-08 밤)**: `data/cliff/km_top_ko.tsv`(번호·크메르어·품사·뜻·비고·plain 순위·balanced 순위, 1,637낱말 = 두 표 상위 1,500 합집합 — 하위 에이전트가 닮, 검수 전). 비고: 고유 33 · 외래 33 · 조각 16 · 불확실 11. 표본 60줄을 눈으로 봤을 때 뜻은 맞았다. 20개 언어로 옮기거나 낱말 메뉴를 열기 전에 조각·불확실을 거르고 검수 모델에 한 번 보일 것. 지침 `data/cliff/GLOSS_KO_BRIEF.md`, 작업 폴더 `data/cliff/work/`(gitignore).
+
+## 12-08 밤 늦게 — 서버 올리기 풀림 · 절벽 낱말 메뉴 · 빌드 3
+
+- **사용자 결정(km 창)**: 「서버 접근 영구 허용」, 절벽 순위 기준 = **balanced**(구어를 더 침).
+- **서버 km 자리**: `script_publish.py --first` 로 회화 150편 + 화면 문구 20개를 올리고 목록을 rev 29 로 찍음(앱 묶음과 같은 rev 라 깔린 앱은 다시 받지 않는다 — 다음에 고치면 `--publish` 로 rev 30). 문법·L0 문장·말하기 시험은 태국어 자료라 올리기 목록에서 뺐다. 턴 번호 잠금 기준표(`data/review/turn_lock_th.json`)를 크메르어 150편·1,920턴으로 새로 찍음.
+- **뜻풀이 묶음**: `pack_content.py --upload` — 19개 언어, 언어마다 4,284문장(새 회화 3,085항목 + 커리큘럼 단계 설명 3줄 + 절벽 낱말 뜻). `content_tr` 의 dialogues·vocab·wordsets(태국어 내용 번역)는 묶음에서 뺀다(SKIP). 앱은 켤 때 서버에서 받으므로 빌드 2 에도 적용된다. TR_DONE 적음.
+- **절벽 낱말**: balanced 상위 1,500 → Gemini 검수(자동 모드, 5묶음, 답 `data/cliff/gemini/raw/`) → `tools/cliff/apply_review.py`(받지 않은 줄은 KEEP·OVERRIDE 에 까닭과 함께) → `data/cliff/km_words_final.tsv` **1,445낱말**(뜻 고침 85 · 토막·이름 뺌 38 · 겹치는 철자 뺌 16 · 표준 철자로 바꿈 8) → `tools/cliff/to_app.py` → `assets/data/wordsets/km_cliff_words.json`. 구간 끝 156·223·450·933·1,445(`cliff_service.dart` 의 kWordCliffs·kWordCap 와 맞춤, 누적 55·60·70·80·85.5%). 한글 독음(rd)·회화 낱말 목록(conv)은 비어 있다.
+- **낱말 뜻 번역**: `data/cliff/tr/<코드>.tsv`(Sonnet) → `tools/cliff/tr_merge.py` → `content_tr/<코드>/cliff.json`. 처음에는 한국어 동음이의어를 잘못 고른 줄이 여러 언어에 있었다(병→유리병, 거리→길거리, 천→1000, 배→복부, 시장→시장(市長), 끌다→끌어당기다, 이→벌레). 영어 번역(크메르어를 보고 옮긴 것)을 기준으로 14개 언어를 전부 대조해 고쳤고, 한국어 뜻도 헷갈리지 않게 고쳐 적음(apply_review.py 의 KO_FIX). 다만 프랑스어·독일어·이탈리아어·포르투갈어의 501~1,445줄은 스페인어에서 걸린 번호만 봤다. 일본어·중국어·베트남어·인도네시아어·영어는 대조하지 않음(걸린 번호 확인에서는 맞았음). 원어민 확인 없음.
+- **메뉴**: `kKmCliffWords = true` — 메뉴 「단어 → 절벽 단어」만 열림. 단어장(`kKmWords`)은 태국어 자료라 닫힌 채.
+- **빌드 3(0.1.0+3) Zealot https://apps.talkverse.uk/Qqm4o/1153** — PC `km-0.1.0-3.apk`·`km-latest.apk`. 기기에서 켜 보지 않음. iOS 는 올리지 않음.
+- **글자 메뉴 검토**는 `~/talkverse/READY/km.md` 12-08 22:05 줄(태국어 틀을 쓰되 자음 2계열·모음 두 소리·다리 글자·성조 뺌 네 군데는 코드 고침).
+- 남은 것: 화면 찍기(줄 대기), 낱말 한글 독음, 낱말 카드 그림(없음), 회화 한글 독음·여자판, 글자 메뉴, 크메르 글꼴, iOS 빌드 3.
