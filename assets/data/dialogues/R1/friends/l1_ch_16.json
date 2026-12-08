@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_16",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "도착했어요, 어디예요?",
+ "emoji": "🍻",
+ "scene": "메신저. 처음 만나는 날, 카페 앞에서 서로를 찾는다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "ចរិយា"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "f"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "ខ្ញុំដល់ហើយ។",
+  "ឃើញហើយ!",
+  "នោះមិនមែនខ្ញុំទេ។"
+ ],
+ "free": false,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "th": "ខ្ញុំដល់ហើយ។ ចរិយានៅឯណា?",
+   "rd": "",
+   "ko": "도착했어요. 어디 있어요?",
+   "note": "ខ្ញុំដល់ហើយ។ = 도착했어요. · 약속 장소에 왔다고 알릴 때",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "th": "ខ្ញុំនៅខាងក្នុង។ ខ្ញុំពាក់អាវពណ៌ស។",
+   "rd": "",
+   "ko": "안에 있어요. 흰 옷 입었어요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "th": "មានមនុស្សបីនាក់ពាក់អាវពណ៌ស។",
+   "rd": "",
+   "ko": "흰 옷 입은 사람이 세 명인데요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "th": "ហាហា ខ្ញុំអង្គុយជិតបង្អួច។",
+   "rd": "",
+   "ko": "하하, 창가에 앉아 있어요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "th": "អូ ឃើញហើយ! ចរិយាកំពុងលើកដៃមែនទេ?",
+   "rd": "",
+   "ko": "아, 보여요! 손 들고 있는 거 맞죠?",
+   "note": "ឃើញហើយ! = 보여요! 찾았어요! · 찾던 것을 발견했을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "excited",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "th": "អត់ទេ។ នោះមិនមែនខ្ញុំទេ។",
+   "rd": "",
+   "ko": "아니요. 그건 제가 아니에요.",
+   "note": "នោះមិនមែនខ្ញុំទេ។ = 그건 제가 아니에요. · 사람을 잘못 봤다고 알려 줄 때",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "th": "អ្ហ៎? តែខ្ញុំញញឹមដាក់គេហើយ។",
+   "rd": "",
+   "ko": "네? 저 그분한테 벌써 웃어 줬는데요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "th": "ងាកក្រោយមើល។ ខ្ញុំនៅខាងក្រោយបង។",
+   "rd": "",
+   "ko": "뒤돌아봐요. 저 바로 뒤에 있어요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "playful",
+   "lemmas": []
+  }
+ ]
+}

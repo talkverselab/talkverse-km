@@ -1,3 +1,4 @@
+import '../core/khmer_scope.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -92,6 +93,7 @@ class KoReadingToggleAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!kKmReading) return const SizedBox.shrink();
     final base = IconTheme.of(context).color ??
         Theme.of(context).colorScheme.onSurface;
     return ValueListenableBuilder<ReadingStyle>(

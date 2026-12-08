@@ -1,0 +1,180 @@
+{
+ "id": "l2_lv_21",
+ "region": "R2",
+ "island": "love",
+ "kind": "long",
+ "purpose": [
+  "love"
+ ],
+ "domain": [
+  "love"
+ ],
+ "title": "꽉 잡아요",
+ "emoji": "💕",
+ "scene": "길가. 소카가 {name}을 오토바이 뒤에 태운다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "សុខា"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "f"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "កុំបារម្ភ។",
+  "...ក៏បាន។",
+  "យឺតៗណា។"
+ ],
+ "free": false,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "ឡើងមក។ ថ្ងៃនេះអូនជាអ្នកបើក។",
+   "rd": "",
+   "ko": "타요. 오늘은 제가 운전해요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "confident",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "អូនបើកម៉ូតូយូរហើយនៅ?",
+   "rd": "",
+   "ko": "너 오토바이 탄 지 오래됐어?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "តាំងពីអាយុដប់ប្រាំឆ្នាំ។ កុំបារម្ភ។",
+   "rd": "",
+   "ko": "열다섯 살 때부터요. 걱정 마요.",
+   "note": "កុំបារម្ភ។ = 걱정 마요. · 상대를 안심시킬 때",
+   "tags": [],
+   "new": [],
+   "emotion": "confident",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "ដប់ប្រាំឆ្នាំ? នៅកូរ៉េអត់បានទេ។",
+   "rd": "",
+   "ko": "열다섯 살? 한국에서는 안 되는데.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "នៅទីនេះធម្មតា។ ពាក់មួកទៅ។",
+   "rd": "",
+   "ko": "여기선 흔해요. 헬멧 써요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "calm",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "ពាក់ហើយ។ បងត្រូវចាប់ត្រង់ណា?",
+   "rd": "",
+   "ko": "썼어. 나 어디를 잡아야 해?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "ចាប់ចង្កេះអូនក៏បាន។",
+   "rd": "",
+   "ko": "제 허리 잡아도 돼요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "shy",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "...ចាប់អញ្ចឹងបានទេ?",
+   "rd": "",
+   "ko": "...이렇게 잡으면 돼?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "shy",
+   "lemmas": []
+  },
+  {
+   "num": 9,
+   "speaker": "B",
+   "th": "ចាប់ឱ្យជាប់ជាងហ្នឹង។ ផ្លូវនេះមានរណ្តៅច្រើន។",
+   "rd": "",
+   "ko": "그것보다 더 꽉 잡아요. 이 길은 구멍이 많아요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "playful",
+   "lemmas": []
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "th": "អូន បើកយឺតៗណា។ បងខ្លាច។",
+   "rd": "",
+   "ko": "소카야, 천천히 가. 무서워.",
+   "note": "យឺតៗណា។ = 천천히 해요. · 속도를 늦춰 달라고 할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  },
+  {
+   "num": 11,
+   "speaker": "B",
+   "th": "អូនបើកតែសាមសិបទេ!",
+   "rd": "",
+   "ko": "저 지금 삼십밖에 안 밟았어요!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "th": "សាមសិបក៏លឿនដែរ! ...តែបងចូលចិត្ត។",
+   "rd": "",
+   "ko": "삼십도 빨라! ...근데 좋다.",
+   "note": "...ក៏បាន។ = ...해도 돼요. · 그렇게 해도 괜찮다고 할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "shy",
+   "lemmas": []
+  }
+ ]
+}

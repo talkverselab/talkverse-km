@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_18",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "어디 아파?",
+ "emoji": "🍻",
+ "scene": "메신저. 며칠 연락이 없던 {name}에게 친구가 묻는다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "សុវណ្ណ"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "m"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "សុខសប្បាយទេ?",
+  "ខ្ញុំឈឺ។",
+  "ទៅពេទ្យហើយនៅ?"
+ ],
+ "free": false,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "{name} ឯងបាត់ទៅណា? សុខសប្បាយទេ?",
+   "rd": "",
+   "ko": "{name}, 어디 갔었어? 잘 지내?",
+   "note": "សុខសប្បាយទេ? = 잘 지내? · 안부를 물을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "ខ្ញុំឈឺ។ ឈឺក្បាលហើយក្តៅខ្លួន។",
+   "rd": "",
+   "ko": "나 아파. 머리 아프고 열도 나.",
+   "note": "ខ្ញុំឈឺ។ = 나 아파. · 몸이 아프다고 알릴 때",
+   "tags": [],
+   "new": [],
+   "emotion": "sick",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "ទៅពេទ្យហើយនៅ?",
+   "rd": "",
+   "ko": "병원은 갔어?",
+   "note": "ទៅពេទ្យហើយនៅ? = 병원은 갔어? · 아픈 사람을 걱정할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "នៅទេ។ ខ្ញុំញ៉ាំថ្នាំហើយគេង។",
+   "rd": "",
+   "ko": "아직. 약 먹고 잤어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "sick",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "ឯងញ៉ាំបាយហើយនៅ?",
+   "rd": "",
+   "ko": "밥은 먹었어?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "អត់ទាន់ទេ។ ខ្ញុំអត់មានកម្លាំងធ្វើម្ហូប។",
+   "rd": "",
+   "ko": "아직 못 먹었어. 요리할 힘이 없어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "sick",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "ចាំតិច។ ខ្ញុំទិញបបរទៅឱ្យ។",
+   "rd": "",
+   "ko": "잠깐만 기다려. 내가 죽 사 갈게.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "warm",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "អរគុណ។ ឯងជាមិត្តល្អមែន។",
+   "rd": "",
+   "ko": "고마워. 넌 진짜 좋은 친구야.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "warm",
+   "lemmas": []
+  }
+ ]
+}

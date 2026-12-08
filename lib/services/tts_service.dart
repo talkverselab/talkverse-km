@@ -32,7 +32,7 @@ class TtsService {
         IosTextToSpeechAudioMode.spokenAudio,
       );
     }
-    await _tts.setLanguage('th-TH');
+    await _tts.setLanguage('km-KH');
     await _tts.setSpeechRate(0.45);
     await _tts.setPitch(1.0);
     await _tts.setVolume(1.0);
@@ -53,7 +53,7 @@ class TtsService {
         if (v is! Map) continue;
         final name = (v['name'] ?? '').toString();
         final locale = (v['locale'] ?? '').toString();
-        if (!locale.toLowerCase().startsWith('th')) continue;
+        if (!locale.toLowerCase().startsWith('km')) continue;
         final lower = name.toLowerCase();
         final voice = {'name': name, 'locale': locale};
         // 안드로이드는 이름에 male/female 이 들어 있고, iOS 는 사람 이름(Kanya 등)이다.
@@ -110,7 +110,7 @@ class TtsService {
       await _tts.setVoice(voice);
     } else {
       // 이전 speakAs 가 남긴 voice 를 초기화하기 위해 언어 재설정
-      await _tts.setLanguage('th-TH');
+      await _tts.setLanguage('km-KH');
     }
     await _tts.setPitch(pitch);
     _speaking = text;

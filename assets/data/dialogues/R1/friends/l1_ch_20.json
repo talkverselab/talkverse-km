@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_20",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "내일 시간 있어?",
+ "emoji": "🍻",
+ "scene": "메신저. 친구가 내일 약속을 잡으려고 한다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "មករា"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "m"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "ទំនេរទេ?",
+  "មានអី?",
+  "អត់ធ្លាប់ទេ។"
+ ],
+ "free": false,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "ស្អែកឯងទំនេរទេ?",
+   "rd": "",
+   "ko": "내일 시간 있어?",
+   "note": "ទំនេរទេ? = 시간 있어? · 약속을 잡으려고 할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "ទំនេរពេលល្ងាច។ មានអី?",
+   "rd": "",
+   "ko": "저녁에는 한가해. 왜?",
+   "note": "មានអី? = 왜? 무슨 일이야? · 용건을 물을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "calm",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "ខ្ញុំចង់នាំឯងទៅញ៉ាំម្ហូបខ្មែរពិតៗ។",
+   "rd": "",
+   "ko": "너한테 진짜 캄보디아 음식을 먹여 주고 싶어서.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "ម្ហូបអី?",
+   "rd": "",
+   "ko": "무슨 음식?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "ប្រហុក។ ឯងធ្លាប់ញ៉ាំអត់?",
+   "rd": "",
+   "ko": "쁘러혹. 먹어 본 적 있어?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "playful",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "អត់ធ្លាប់ទេ។ ឆ្ងាញ់អត់?",
+   "rd": "",
+   "ko": "먹어 본 적 없어. 맛있어?",
+   "note": "អត់ធ្លាប់ទេ។ = 해 본 적 없어. · 경험이 없다고 답할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "ឆ្ងាញ់ណាស់។ តែក្លិនវាខ្លាំងបន្តិច។",
+   "rd": "",
+   "ko": "엄청 맛있어. 근데 냄새가 좀 세.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "ខ្លាំងបន្តិច? ខ្ញុំចាប់ផ្តើមខ្លាចហើយ។",
+   "rd": "",
+   "ko": "좀 세다고? 슬슬 무서워지는데.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  }
+ ]
+}

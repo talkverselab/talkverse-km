@@ -1,0 +1,180 @@
+{
+ "id": "l2_lv_15",
+ "region": "R2",
+ "island": "love",
+ "kind": "long",
+ "purpose": [
+  "love"
+ ],
+ "domain": [
+  "love"
+ ],
+ "title": "아플 땐 내가 있잖아요",
+ "emoji": "💕",
+ "scene": "메신저와 문 앞. 감기에 걸린 {name}이 괜찮은 척한다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "សុខា"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "f"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "ឈឺអ្ហី?",
+  "...ហើយនៅ?",
+  "បើកទ្វារមើល។"
+ ],
+ "free": false,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "បង សំឡេងបងប្លែកម្ល៉េះ។ ឈឺអ្ហី?",
+   "rd": "",
+   "ko": "오빠, 목소리가 이상해요. 아파요?",
+   "note": "ឈឺអ្ហី? = 아파요? · 상대가 아파 보일 때",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "អត់អីទេ។ ផ្តាសាយតិចតួចទេ។",
+   "rd": "",
+   "ko": "괜찮아. 감기 살짝 걸렸어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "sick",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "តិចតួច? បងក្អកតាំងពីព្រឹក។",
+   "rd": "",
+   "ko": "살짝이요? 아침부터 기침하고 있잖아요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "បងញ៉ាំថ្នាំហើយ។ គេងមួយយប់ ស្អែកប្រហែលជាជាហើយ។",
+   "rd": "",
+   "ko": "약 먹었어. 하룻밤 자면 내일 나을 거야.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "sick",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "បងញ៉ាំអីហើយនៅ?",
+   "rd": "",
+   "ko": "뭐 좀 먹었어요?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "...មីកញ្ចប់។",
+   "rd": "",
+   "ko": "...라면.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "ឈឺហើយញ៉ាំមីកញ្ចប់? បងនេះ!",
+   "rd": "",
+   "ko": "아픈데 라면을 먹어요? 오빠 정말!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "angry",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "បងអត់មានកម្លាំងធ្វើអីផ្សេង។",
+   "rd": "",
+   "ko": "다른 걸 할 기운이 없었어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "sick",
+   "lemmas": []
+  },
+  {
+   "num": 9,
+   "speaker": "B",
+   "th": "បើកទ្វារមើល។",
+   "rd": "",
+   "ko": "문 열어 봐요.",
+   "note": "បើកទ្វារមើល។ = 문 열어 봐요. · 상대에게 문을 열어 보라고 할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "calm",
+   "lemmas": []
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "th": "ទ្វារ? ...អូននៅមុខផ្ទះបងអ្ហី?",
+   "rd": "",
+   "ko": "문? ...너 우리 집 앞이야?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised",
+   "lemmas": []
+  },
+  {
+   "num": 11,
+   "speaker": "B",
+   "th": "ចាស។ អូនយកបបរហើយនិងទឹកក្រូចមក។",
+   "rd": "",
+   "ko": "네. 죽이랑 오렌지 주스 가져왔어요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "warm",
+   "lemmas": []
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "th": "អូន... បងជិតយំហើយ។",
+   "rd": "",
+   "ko": "소카... 나 울 것 같아.",
+   "note": "...ហើយនៅ? = ... 했어요, 아직이에요? · 이미 했는지 물을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "touched",
+   "lemmas": []
+  }
+ ]
+}

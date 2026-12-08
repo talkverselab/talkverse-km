@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_17",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "생일 축하해요",
+ "emoji": "🍻",
+ "scene": "메신저. {name}의 생일 아침에 친구가 메시지를 보낸다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "នារី"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "f"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "រីករាយថ្ងៃកំណើត!",
+  "ដឹងម៉េច?",
+  "ខ្ញុំសប្បាយចិត្តណាស់។"
+ ],
+ "free": false,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "រីករាយថ្ងៃកំណើត {name}!",
+   "rd": "",
+   "ko": "생일 축하해, {name}!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "អូ! នារីដឹងម៉េច?",
+   "rd": "",
+   "ko": "어! 어떻게 알았어?",
+   "note": "ដឹងម៉េច? = 어떻게 알았어? · 상대가 알고 있어서 놀랐을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "ឯងប្រាប់ខ្ញុំខែមុន។ ខ្ញុំចាំបាន។",
+   "rd": "",
+   "ko": "지난달에 말해 줬잖아. 기억하고 있었어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "warm",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "អរគុណច្រើន។ ខ្ញុំសប្បាយចិត្តណាស់។",
+   "rd": "",
+   "ko": "정말 고마워. 너무 기뻐.",
+   "note": "ខ្ញុំសប្បាយចិត្តណាស់។ = 너무 기뻐. · 기쁜 마음을 전할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "warm",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "ថ្ងៃនេះឯងធ្វើអី?",
+   "rd": "",
+   "ko": "오늘 뭐 해?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "អត់ធ្វើអីទេ។ ខ្ញុំអត់មានមិត្តភក្តិនៅទីនេះទេ។",
+   "rd": "",
+   "ko": "아무것도 안 해. 여기엔 친구가 없어서.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "lonely",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "ចុះខ្ញុំ? ខ្ញុំជាមិត្តភក្តិឯង។",
+   "rd": "",
+   "ko": "그럼 나는? 나 네 친구잖아.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "pouting",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "មែនហើយ! អញ្ចឹងល្ងាចនេះញ៉ាំបាយជាមួយគ្នាទេ?",
+   "rd": "",
+   "ko": "맞다! 그럼 오늘 저녁에 같이 밥 먹을래?",
+   "note": "រីករាយថ្ងៃកំណើត! = 생일 축하해요! · 생일을 축하할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  }
+ ]
+}

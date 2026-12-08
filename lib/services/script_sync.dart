@@ -30,7 +30,7 @@ class ScriptSync {
         _fetch = fetch,
         _testBaseline = baseline;
 
-  static const root = 'https://auth.talkverse.uk/art/script/th';
+  static const root = 'https://auth.talkverse.uk/art/script/km';
   static const _kBaseline = 'assets/data/script_rev.json';
   static const startupWait = Duration(seconds: 15);
 
@@ -68,7 +68,7 @@ class ScriptSync {
       _base = ((b['files'] as Map?) ?? const {}).map((k, v) => MapEntry('$k', '$v'));
     } catch (_) {}
     try {
-      _dir = _testDir ?? Directory('${await dataDir()}/script');
+      _dir = _testDir ?? Directory('${await dataDir()}/script_km') /* 빌드 1 이 받아 둔 태국어 원고(script/)를 읽지 않게 폴더를 바꿈(2026-12-08) */;
       final f = File('${_dir!.path}/state.json');
       if (!await f.exists()) return;
       final s = json.decode(await f.readAsString()) as Map<String, dynamic>;
@@ -183,7 +183,7 @@ class ScriptSync {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
     try {
       final req = await client.getUrl(Uri.parse(url));
-      req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-th/0.1');
+      req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-km/0.1');
       final res = await req.close().timeout(const Duration(seconds: 12));
       if (res.statusCode != 200) return null;
       return await res.transform(utf8.decoder).join();

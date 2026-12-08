@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_11",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "아직 안 자?",
+ "emoji": "🍻",
+ "scene": "메신저. 밤늦게 친구가 접속해 있는 것을 본다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "វណ្ណៈ"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "m"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "គេងមិនលក់",
+  "មានរឿងអី?",
+  "អត់មានអីទេ។"
+ ],
+ "free": false,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "ឯងមិនទាន់គេងទេ? ម៉ោងមួយយប់ហើយ។",
+   "rd": "",
+   "ko": "아직 안 자? 새벽 한 시야.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "ខ្ញុំគេងមិនលក់។",
+   "rd": "",
+   "ko": "잠이 안 와.",
+   "note": "គេងមិនលក់ = 잠이 안 온다 · 잠들지 못할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "tired",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "ហេតុអី? មានរឿងអី?",
+   "rd": "",
+   "ko": "왜? 무슨 일 있어?",
+   "note": "មានរឿងអី? = 무슨 일 있어? · 상대가 걱정될 때",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "អត់មានអីទេ។ ខ្ញុំផឹកកាហ្វេច្រើនពេក។",
+   "rd": "",
+   "ko": "아무 일도 없어. 커피를 너무 많이 마셨어.",
+   "note": "អត់មានអីទេ។ = 아무 일도 없어. · 별일 아니라고 할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "ហាហា ប៉ុន្មានកែវ?",
+   "rd": "",
+   "ko": "하하, 몇 잔?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "បួនកែវ។",
+   "rd": "",
+   "ko": "네 잔.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "បួនកែវ! ស្អែកឯងមានធ្វើការទេ?",
+   "rd": "",
+   "ko": "네 잔! 내일 일 있어?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "មាន។ ម៉ោងប្រាំបីព្រឹក។ ជួយខ្ញុំផង!",
+   "rd": "",
+   "ko": "있어. 아침 여덟 시. 살려 줘!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered",
+   "lemmas": []
+  }
+ ]
+}

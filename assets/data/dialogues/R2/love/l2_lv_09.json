@@ -1,0 +1,180 @@
+{
+ "id": "l2_lv_09",
+ "region": "R2",
+ "island": "love",
+ "kind": "long",
+ "purpose": [
+  "love"
+ ],
+ "domain": [
+  "love"
+ ],
+ "title": "사진 속 그 여자 누구예요?",
+ "emoji": "💕",
+ "scene": "메신저. 소카가 {name}의 SNS 사진을 보고 묻는다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "សុខា"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "f"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "សួរមួយបានទេ?",
+  "ជាអ្នកណា?",
+  "ខ្ញុំគ្រាន់តែសួរ។"
+ ],
+ "free": false,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "បង អូនសួរមួយបានទេ?",
+   "rd": "",
+   "ko": "오빠, 하나 물어봐도 돼요?",
+   "note": "សួរមួយបានទេ? = 하나 물어봐도 돼요? · 조심스럽게 질문을 꺼낼 때",
+   "tags": [],
+   "new": [],
+   "emotion": "serious",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "បាន។ សួរមក។",
+   "rd": "",
+   "ko": "그럼. 물어봐.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "calm",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "ស្រីក្នុងរូបដែលបងបង្ហោះម្សិលមិញ ជាអ្នកណា?",
+   "rd": "",
+   "ko": "어제 오빠가 올린 사진 속 여자, 누구예요?",
+   "note": "ជាអ្នកណា? = 누구예요? · 사람이 누구인지 물을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "serious",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "រូបមួយណា?",
+   "rd": "",
+   "ko": "어느 사진?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "រូបនៅហាងកាហ្វេ។ នាងអង្គុយជិតបងណាស់។",
+   "rd": "",
+   "ko": "카페에서 찍은 사진요. 그 여자가 오빠 바로 옆에 앉아 있던데요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "pouting",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "អូ ហ្នឹងបូផា។ មិត្តរួមការងារបង។",
+   "rd": "",
+   "ko": "아, 그건 보파야. 내 직장 동료.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "calm",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "មិត្តរួមការងារ? នាងស្អាតម្ល៉េះ។",
+   "rd": "",
+   "ko": "직장 동료요? 엄청 예쁘던데요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "pouting",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "អូនប្រច័ណ្ឌអ្ហី?",
+   "rd": "",
+   "ko": "너 질투하는 거야?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 9,
+   "speaker": "B",
+   "th": "អត់ទេ! អូនគ្រាន់តែសួរ។",
+   "rd": "",
+   "ko": "아니거든요! 그냥 물어본 거예요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered",
+   "lemmas": []
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "th": "បូផាមានប្តីហើយ។ ប្តីនាងជាអ្នកថតរូបហ្នឹង។",
+   "rd": "",
+   "ko": "보파는 남편 있어. 그 사진 찍은 사람이 남편이야.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 11,
+   "speaker": "B",
+   "th": "...អូ។",
+   "rd": "",
+   "ko": "...아.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "flustered",
+   "lemmas": []
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "th": "អូនប្រច័ណ្ឌ គួរឱ្យស្រឡាញ់ណាស់។ ប្រច័ណ្ឌទៀតទៅ។",
+   "rd": "",
+   "ko": "질투하는 거 너무 귀엽다. 더 해 봐.",
+   "note": "ខ្ញុំគ្រាន់តែសួរ។ = 그냥 물어본 거예요. · 별뜻 없이 물었다고 할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "playful",
+   "lemmas": []
+  }
+ ]
+}

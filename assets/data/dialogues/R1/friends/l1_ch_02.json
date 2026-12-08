@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_02",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "밥 먹었어요?",
+ "emoji": "🍻",
+ "scene": "메신저. 점심때 캄보디아 친구가 안부를 묻는다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "ដារ៉ា"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "m"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "ញ៉ាំបាយហើយនៅ?",
+  "អត់ទាន់ទេ។",
+  "កុំភ្លេចណា។"
+ ],
+ "free": true,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "សួស្តី {name}! ញ៉ាំបាយហើយនៅ?",
+   "rd": "",
+   "ko": "안녕 {name}! 밥 먹었어?",
+   "note": "ញ៉ាំបាយហើយនៅ? = 밥 먹었어요? · 인사처럼 안부를 물을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "អត់ទាន់ទេ។ ខ្ញុំកំពុងធ្វើការ។",
+   "rd": "",
+   "ko": "아직. 일하는 중이야.",
+   "note": "អត់ទាន់ទេ។ = 아직이요. · 아직 안 했다고 답할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "tired",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "ម៉ោងមួយហើយ! ទៅញ៉ាំបាយសិនទៅ។",
+   "rd": "",
+   "ko": "벌써 한 시야! 밥부터 먹으러 가.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "worried",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "អឺ ខ្ញុំឃ្លានខ្លាំងណាស់។ ចុះដារ៉ាញ៉ាំហើយនៅ?",
+   "rd": "",
+   "ko": "응, 배 엄청 고파. 다라는 먹었어?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "tired",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "ញ៉ាំហើយតើ។ ថ្ងៃនេះខ្ញុំញ៉ាំគុយទាវ។",
+   "rd": "",
+   "ko": "먹었지. 오늘은 쌀국수 먹었어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "គុយទាវ? ខ្ញុំចង់ញ៉ាំដែរ!",
+   "rd": "",
+   "ko": "쌀국수? 나도 먹고 싶다!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "ហាហា ស្អែកយើងទៅញ៉ាំជាមួយគ្នាណា។",
+   "rd": "",
+   "ko": "하하, 내일 같이 먹으러 가자.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "ល្អណាស់! ស្អែកកុំភ្លេចណា។",
+   "rd": "",
+   "ko": "좋아! 내일 잊지 마.",
+   "note": "កុំភ្លេចណា។ = 잊지 마요. · 약속을 다짐받을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_07",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "오늘 너무 덥다",
+ "emoji": "🍻",
+ "scene": "메신저. 더운 오후, 친구와 날씨 얘기를 한다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "សំណាង"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "m"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "ក្តៅណាស់!",
+  "មិនទាន់...ទេ",
+  "មិនដែល...ទេ"
+ ],
+ "free": true,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "th": "ថ្ងៃនេះក្តៅណាស់!",
+   "rd": "",
+   "ko": "오늘 진짜 덥다!",
+   "note": "ក្តៅណាស់! = 진짜 덥다! · 날씨가 더울 때",
+   "tags": [],
+   "new": [],
+   "emotion": "tired",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "th": "នៅខ្មែរក្តៅរាល់ថ្ងៃ។ ឯងមិនទាន់ស៊ាំទេអ្ហី?",
+   "rd": "",
+   "ko": "캄보디아는 매일 더워. 아직 적응 안 됐어?",
+   "note": "មិនទាន់...ទេ = 아직 ... 안 했다 · 아직 안 된 일을 말할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "th": "នៅទេ។ ខ្ញុំផឹកទឹកបីដបហើយ។",
+   "rd": "",
+   "ko": "아직. 물을 벌써 세 병 마셨어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "tired",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "th": "ហាហា ទៅផឹកទឹកអំពៅទៅ។ ត្រជាក់ហើយផ្អែម។",
+   "rd": "",
+   "ko": "하하, 사탕수수 주스 마시러 가. 시원하고 달아.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "th": "ទឹកអំពៅ? លក់នៅឯណា?",
+   "rd": "",
+   "ko": "사탕수수 주스? 어디서 팔아?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "th": "នៅមុខផ្ទះឯងមានលក់។",
+   "rd": "",
+   "ko": "너희 집 앞에서 팔잖아.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "th": "មែនអ្ហី? ខ្ញុំមិនដែលឃើញទេ។",
+   "rd": "",
+   "ko": "진짜? 한 번도 못 봤는데.",
+   "note": "មិនដែល...ទេ = 한 번도 ... 한 적 없다 · 해 본 적이 없다고 말할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "th": "ព្រោះឯងមើលតែទូរស័ព្ទ!",
+   "rd": "",
+   "ko": "네가 휴대폰만 보니까 그렇지!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "teasing",
+   "lemmas": []
+  }
+ ]
+}

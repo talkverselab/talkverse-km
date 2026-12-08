@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_19",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "고양이 이름이 뭐예요?",
+ "emoji": "🍻",
+ "scene": "SNS 메시지. 친구가 올린 고양이 사진을 보고 {name}이 묻는다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "កញ្ញា"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "f"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "គួរឱ្យស្រឡាញ់ណាស់!",
+  "ម៉េចបាន...អញ្ចឹង?",
+  "ត្រូវតែ"
+ ],
+ "free": false,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "th": "ឆ្មានេះគួរឱ្យស្រឡាញ់ណាស់! វាឈ្មោះអី?",
+   "rd": "",
+   "ko": "이 고양이 너무 귀여워요! 이름이 뭐예요?",
+   "note": "គួរឱ្យស្រឡាញ់ណាស់! = 너무 귀여워요! · 귀여운 것을 봤을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "excited",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "th": "វាឈ្មោះ គីមឈី។",
+   "rd": "",
+   "ko": "김치예요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "th": "គីមឈី? ម៉េចបានឈ្មោះអញ្ចឹង?",
+   "rd": "",
+   "ko": "김치요? 왜 이름이 그래요?",
+   "note": "ម៉េចបាន...អញ្ចឹង? = 왜 그렇게 ...? · 이유가 궁금할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "th": "ព្រោះវាពណ៌ទឹកក្រូច ហើយខ្ញុំចូលចិត្តកូរ៉េ។",
+   "rd": "",
+   "ko": "주황색이기도 하고, 제가 한국을 좋아해서요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "th": "ហាហា ខ្ញុំក៏មានឆ្មាមួយដែរ។",
+   "rd": "",
+   "ko": "하하, 저도 고양이 한 마리 있어요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "th": "មែនអ្ហ៎? វាឈ្មោះអី?",
+   "rd": "",
+   "ko": "정말요? 이름이 뭐예요?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "th": "វាឈ្មោះ អាម៉ុក។",
+   "rd": "",
+   "ko": "아목이에요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "shy",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "th": "អាម៉ុក! អញ្ចឹងឆ្មាយើងត្រូវតែជួបគ្នា។",
+   "rd": "",
+   "ko": "아목! 그럼 우리 고양이들 꼭 만나야겠네요.",
+   "note": "ត្រូវតែ = 꼭 ...해야 한다 · 반드시 해야 한다고 말할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "excited",
+   "lemmas": []
+  }
+ ]
+}

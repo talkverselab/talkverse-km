@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_08",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "커피 좋아해요?",
+ "emoji": "🍻",
+ "scene": "언어교류 앱. 좋아하는 것을 서로 묻는다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "ពិសី"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "f"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "ចូលចិត្ត...ទេ?",
+  "ធ្លាប់...ទេ?",
+  "ចង់ទៅសាកទេ?"
+ ],
+ "free": true,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "{name} ចូលចិត្តផឹកកាហ្វេទេ?",
+   "rd": "",
+   "ko": "{name}, 커피 좋아해요?",
+   "note": "ចូលចិត្ត...ទេ? = ... 좋아해요? · 좋아하는지 물을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "ចូលចិត្តណាស់។ ខ្ញុំផឹករាល់ព្រឹក។",
+   "rd": "",
+   "ko": "엄청 좋아해요. 매일 아침 마셔요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "កាហ្វេខ្មែរ {name} ធ្លាប់ផឹកទេ?",
+   "rd": "",
+   "ko": "캄보디아 커피 마셔 봤어요?",
+   "note": "ធ្លាប់...ទេ? = ... 해 본 적 있어요? · 경험이 있는지 물을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "ធ្លាប់។ កាហ្វេទឹកដោះគោទឹកកក ឆ្ងាញ់ណាស់!",
+   "rd": "",
+   "ko": "마셔 봤어요. 연유 넣은 아이스커피 진짜 맛있어요!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "តែវាផ្អែមណាស់ មែនទេ?",
+   "rd": "",
+   "ko": "근데 그거 엄청 달죠?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "បាទ ផ្អែមខ្លាំង។ តែខ្ញុំចូលចិត្តវា។",
+   "rd": "",
+   "ko": "네, 많이 달아요. 근데 전 좋아요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "ខ្ញុំស្គាល់ហាងកាហ្វេល្អមួយ។ ចង់ទៅសាកទេ?",
+   "rd": "",
+   "ko": "저 괜찮은 카페 하나 알아요. 가 볼래요?",
+   "note": "ចង់ទៅសាកទេ? = 가 볼래요? · 같이 가자고 권할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "shy",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "ចង់! ពេលណា?",
+   "rd": "",
+   "ko": "가고 싶어요! 언제요?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited",
+   "lemmas": []
+  }
+ ]
+}

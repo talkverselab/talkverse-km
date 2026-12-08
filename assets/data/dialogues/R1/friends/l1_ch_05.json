@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_05",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "어디 살아요?",
+ "emoji": "🍻",
+ "scene": "언어교류 앱. 사는 곳을 서로 묻는다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "ចាន់ថា"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "f"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "រស់នៅឯណា?",
+  "ខ្ញុំក៏...ដែរ។",
+  "ប្រហែលជា"
+ ],
+ "free": true,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "{name} រស់នៅឯណា? នៅកូរ៉េមែនទេ?",
+   "rd": "",
+   "ko": "{name}은 어디 살아요? 한국에 있죠?",
+   "note": "រស់នៅឯណា? = 어디 살아요? · 사는 곳을 물을 때(지금 있는 곳은 នៅឯណា?)",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "អត់ទេ។ ឥឡូវខ្ញុំនៅភ្នំពេញ។",
+   "rd": "",
+   "ko": "아니요. 지금 프놈펜에 있어요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "calm",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "មែនអ្ហ៎! ខ្ញុំក៏នៅភ្នំពេញដែរ។",
+   "rd": "",
+   "ko": "정말요! 저도 프놈펜에 살아요.",
+   "note": "ខ្ញុំក៏...ដែរ។ = 저도 ...예요. · 상대와 같다고 말할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "ចាន់ថានៅជិតណា?",
+   "rd": "",
+   "ko": "짠타는 어디 근처에 살아요?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "ខ្ញុំនៅជិតផ្សារធំថ្មី។ ចុះ {name} វិញ?",
+   "rd": "",
+   "ko": "중앙시장 근처에 살아요. {name}은요?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "ខ្ញុំក៏នៅជិតផ្សារធំថ្មីដែរ!",
+   "rd": "",
+   "ko": "저도 중앙시장 근처에 살아요!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "អូ! អញ្ចឹងយើងនៅជិតគ្នាណាស់។",
+   "rd": "",
+   "ko": "어머! 그럼 우리 엄청 가까이 사네요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "បាទ ប្រហែលជាយើងធ្លាប់ជួបគ្នាហើយ។",
+   "rd": "",
+   "ko": "네, 어쩌면 우리 벌써 마주쳤을지도 몰라요.",
+   "note": "ប្រហែលជា = 어쩌면, 아마 · 확실하지 않은 짐작을 말할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  }
+ ]
+}

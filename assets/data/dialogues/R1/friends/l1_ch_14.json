@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_14",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "매운 거 먹을 수 있어요?",
+ "emoji": "🍻",
+ "scene": "언어교류 앱. 좋아하는 음식을 서로 묻는다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "ធីតា"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "f"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "...បានទេ?",
+  "ខ្ញុំមិនជឿទេ។",
+  "កុំយំណា។"
+ ],
+ "free": false,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "th": "ធីតាចូលចិត្តម្ហូបអី?",
+   "rd": "",
+   "ko": "티다는 무슨 음식 좋아해요?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "th": "ខ្ញុំចូលចិត្តម្ហូបកូរ៉េ។ គីមឈី ឆ្ងាញ់ណាស់!",
+   "rd": "",
+   "ko": "저는 한국 음식 좋아해요. 김치 진짜 맛있어요!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "th": "មែនទេ? ធីតាញ៉ាំម្ហូបហឹរបានទេ?",
+   "rd": "",
+   "ko": "정말요? 매운 음식 먹을 수 있어요?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "surprised",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "th": "បាន។ ខ្ញុំញ៉ាំហឹរជាងបង។",
+   "rd": "",
+   "ko": "그럼요. 제가 {name}보다 더 맵게 먹어요.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "confident",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "th": "ខ្ញុំមិនជឿទេ។",
+   "rd": "",
+   "ko": "못 믿겠는데요.",
+   "note": "ខ្ញុំមិនជឿទេ។ = 못 믿겠어요. · 상대 말을 의심할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "th": "អញ្ចឹងយើងប្រកួតគ្នា។ អ្នកចាញ់បង់លុយ។",
+   "rd": "",
+   "ko": "그럼 우리 시합해요. 지는 사람이 돈 내기.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "playful",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "th": "បាន! តែកុំយំណា។",
+   "rd": "",
+   "ko": "좋아요! 근데 울지 마요.",
+   "note": "កុំយំណា។ = 울지 마요. · 장난스럽게 겁줄 때",
+   "tags": [],
+   "new": [],
+   "emotion": "playful",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "th": "បងទេដែលនឹងយំ។",
+   "rd": "",
+   "ko": "우는 건 {name}일 거예요.",
+   "note": "...បានទេ? = ... 할 수 있어요? · 할 수 있는지 물을 때",
+   "tags": [],
+   "new": [],
+   "emotion": "confident",
+   "lemmas": []
+  }
+ ]
+}

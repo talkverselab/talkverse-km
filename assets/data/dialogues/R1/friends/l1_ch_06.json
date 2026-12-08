@@ -1,0 +1,132 @@
+{
+ "id": "l1_ch_06",
+ "region": "R1",
+ "island": "friends",
+ "kind": "short",
+ "purpose": [
+  "friends"
+ ],
+ "domain": [
+  "friends"
+ ],
+ "title": "사진 예쁘다",
+ "emoji": "🍻",
+ "scene": "SNS 댓글. {name}이 올린 앙코르와트 사진에 친구가 댓글을 단다.",
+ "where": "",
+ "speakers": {
+  "A": "{name}",
+  "B": "បូផា"
+ },
+ "speaker_gender": {
+  "A": "m",
+  "B": "f"
+ },
+ "register": "casual",
+ "twist": 0,
+ "flags": [],
+ "goal": "",
+ "expressions": [
+  "...មែនទេ?",
+  "ម្នាក់ឯង",
+  "លើកក្រោយ"
+ ],
+ "free": true,
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "th": "រូបនេះស្អាតណាស់! នេះអង្គរវត្តមែនទេ?",
+   "rd": "",
+   "ko": "이 사진 진짜 예쁘다! 여기 앙코르와트 맞지?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "excited",
+   "lemmas": []
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "th": "អឺ។ ខ្ញុំទៅសៀមរាបម្សិលមិញ។",
+   "rd": "",
+   "ko": "응. 어제 시엠립에 갔었어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "th": "ទៅជាមួយអ្នកណា?",
+   "rd": "",
+   "ko": "누구랑 갔어?",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "curious",
+   "lemmas": []
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "th": "ទៅម្នាក់ឯង។",
+   "rd": "",
+   "ko": "혼자 갔어.",
+   "note": "ម្នាក់ឯង = 혼자 · 혼자 했다고 말할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "calm",
+   "lemmas": []
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "th": "ម្នាក់ឯង? ម៉េចបានមិនហៅខ្ញុំ!",
+   "rd": "",
+   "ko": "혼자? 왜 나 안 불렀어!",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "pouting",
+   "lemmas": []
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "th": "សុំទោស។ លើកក្រោយយើងទៅជាមួយគ្នាណា។",
+   "rd": "",
+   "ko": "미안. 다음엔 같이 가자.",
+   "note": "លើកក្រោយ = 다음번에 · 다음 기회를 말할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "warm",
+   "lemmas": []
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "th": "សន្យាហើយណា! ខ្ញុំចេះថតរូបស្អាតណាស់។",
+   "rd": "",
+   "ko": "약속한 거다! 나 사진 엄청 잘 찍어.",
+   "note": "",
+   "tags": [],
+   "new": [],
+   "emotion": "cheerful",
+   "lemmas": []
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "th": "ល្អ។ អញ្ចឹងបូផាជាអ្នកថតរូបរបស់ខ្ញុំហើយ។",
+   "rd": "",
+   "ko": "좋아. 그럼 보파가 내 사진사야.",
+   "note": "...មែនទេ? = ...맞죠? · 자기 짐작이 맞는지 확인할 때",
+   "tags": [],
+   "new": [],
+   "emotion": "amused",
+   "lemmas": []
+  }
+ ]
+}

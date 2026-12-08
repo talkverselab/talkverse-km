@@ -298,7 +298,7 @@ String? stageKey(Object? v) {
   return int.tryParse(s) != null ? s : null;
 }
 
-/// 커리큘럼 단계 하나 — 단계 목록·편 목록은 데이터(서버 → 묶음 `assets/curriculum_th.json` → 회화 레벨 대응)에서.
+/// 커리큘럼 단계 하나 — 단계 목록·편 목록은 데이터(서버 → 묶음 `assets/curriculum_km.json` → 회화 레벨 대응)에서.
 class CurStage {
   final int n;
   final String title, desc;
@@ -359,9 +359,9 @@ class CurriculumService {
   DateTime Function() now = DateTime.now;
   String get today => ymd(now());
 
-  static const planAsset = 'assets/curriculum_th.json';
-  static const planUrl = 'https://talkverse.uk/api/curriculum/th';
-  static const _kPlan = 'curriculum_plan';
+  static const planAsset = 'assets/curriculum_km.json';
+  static const planUrl = 'https://talkverse.uk/api/curriculum/km';
+  static const _kPlan = 'curriculum_plan_km'; // 빌드 1(태국어 내용)이 받아 둔 태국어 커리큘럼을 읽지 않게 열쇠를 바꿈(2026-12-08)
 
   /// 테스트에서 서버 확인을 끄거나 바꿔 끼울 때.
   @visibleForTesting
