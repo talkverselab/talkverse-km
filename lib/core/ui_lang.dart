@@ -159,6 +159,9 @@ class UiLang {
     return (parse(text), t);
   }
 
+  /// 뜻풀이 묶음을 새로 받아 얹을 때마다 오른다 — 탭 화면이 듣고 다시 그린다.
+  static final contentRev = ValueNotifier<int>(0);
+
   static Future<void> _fetchContent(String c) async {
     try {
       final p = await Prefs.getInstance();
@@ -174,7 +177,10 @@ class UiLang {
       await f.writeAsBytes(r.bodyBytes, flush: true);
       final tag = r.headers['etag'];
       if (tag != null) await p.setString(tagKey, tag);
-      if (c == code || (c == 'en' && code != 'ko')) await _loadContent(fetch: false);
+      if (c == code || (c == 'en' && code != 'ko')) {
+        await _loadContent(fetch: false);
+        contentRev.value++; // 떠 있는 화면(홈 카드 제목 등)을 새 뜻풀이로 다시 그리게(NOTICES 12-08 23:50)
+      }
     } catch (_) {/* 없거나 끊기면 다음에 */}
   }
 

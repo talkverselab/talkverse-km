@@ -1,3 +1,4 @@
+import 'package:khmer_universe/core/ui_lang.dart';
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
@@ -463,7 +464,7 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
                             border: Border.all(color: AppColors.thong),
                           ),
                           child: Text(
-                            '💡 ${turn.note}',
+                            '💡 ${UiLang.content(turn.note!) ?? turn.note}',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 12,

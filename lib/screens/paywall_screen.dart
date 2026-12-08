@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
+import '../core/khmer_scope.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
@@ -8,6 +9,7 @@ import '../data/account.dart';
 import '../data/purchase.dart';
 import '../widgets/legal_links.dart';
 import 'custom_script_screen.dart' show kCustomScriptLive;
+import '../services/dialogue_service.dart';
 import 'login_screen.dart';
 
 /// 유료 잠금 시트 — 상품 고르기 + 인앱 결제(출시 점검 2026-11-09).
@@ -57,6 +59,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
     });
   }
 
+  int get _all => DialogueService.instance.all.length;
+  int get _free => DialogueService.instance.all.where((d) => d.free).length;
+
   String _span(Plan p) => p.months == 12 ? tr('1년') : trf('{0}개월', [p.months]);
 
   String _title(Plan p) => p.exam ? trf('프로+OPI {0}', [_span(p)]) : _titleBase(p);
@@ -72,7 +77,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   String _terms(Plan p) => p.lifetime
       ? tr('한 번 결제 · 자동 갱신 없음')
-      : trf('{0}마다 자동 갱신 · 언제든 해지', [p.months == 12 ? tr('1년') : trf('{0}개월', [p.months])]);
+      // 기간마다 문구를 따로 둔다(영어 「every 1 months」 방지, NOTICES 12-08 23:50)
+      : switch (p.months) {
+          1 => tr('매월 자동 갱신 · 언제든 해지'),
+          3 => tr('3개월마다 자동 갱신 · 언제든 해지'),
+          12 => tr('매년 자동 갱신 · 언제든 해지'),
+          _ => trf('{0}마다 자동 갱신 · 언제든 해지', [trf('{0}개월', [p.months])]),
+        };
 
   @override
   Widget build(BuildContext context) {
@@ -100,11 +111,11 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   const SizedBox(height: 10),
                   // 혜택 = PAYWALL_SPEC §2 유료 목록 그대로
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계 이상')),
-                  _row(Icons.check_circle, tr('회화 2단계 이상(L2~) 전 편')),
-                  _row(Icons.check_circle, tr('문법 3스텝부터 · 언어감각 S6부터')),
+                  // 혜택 줄은 이 앱에 실제로 있는 메뉴만(NOTICES 12-08 03:30) — 문법·언어감각·시험은 크메르어 자료가 들어오면 다시 적는다
+                  _row(Icons.check_circle, trf('회화 {0}편 전부(무료 {1}편)', [_all, _free])),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 휴대폰·태블릿 어디서나')),
-                  _row(Icons.check_circle_outline, tr('자주 쓰는 문장(L0) 전부, L1 회화 절반, L2~L4 회화 다섯 편씩, 글자·발음·단어 기본, 문법 1~2스텝, 언어감각 S1~S5는 무료'), muted: true),
+                  _row(Icons.check_circle_outline, trf('회화 {0}편과 절벽 단어 전부는 무료', [_free]), muted: true),
                   if (_loadFailed)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 10),
@@ -122,7 +133,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   Text(tr('크메르어'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
                   const SizedBox(height: 6),
                   for (final p in Purchase.plans.where((x) => !x.bundle && !x.exam)) _planTile(p, busy),
-                  if (Purchase.plans.any((x) => x.exam)) ...[
+                  if (kKmSpeaking && Purchase.plans.any((x) => x.exam)) ...[
                     const SizedBox(height: 8),
                     Text(tr('프로+OPI — 이용권 전부 + OPI · OPIc 실전연습'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
                     const SizedBox(height: 6),

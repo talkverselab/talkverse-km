@@ -99,8 +99,6 @@ void main() {
 
     await UiLang.set('en');
     await wait(t, 10000); // 뜻풀이 묶음 받기
-    await tab(t, 1);
-    await tab(t, 0);
     await shot(t, 'home');
     await open(t, 'dialogue_list_r1', () => DialogueListScreen(region: 'R1', island: free.island));
     await open(t, 'episode_free', () => DialogueScreen(dialogue: free), ms: 4000);

@@ -1,4 +1,5 @@
 import '../core/khmer_scope.dart';
+import '../core/ui_lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -84,7 +85,11 @@ class _MainScreenState extends State<MainScreen> {
     // 폰(한 화면): 하단 탭 + 내용 전체 화면
     if (!isWide(context)) {
       return Scaffold(
-        body: _screens[_index],
+        // 뜻풀이 묶음을 새로 받으면 탭 화면을 다시 만든다 — 화면 언어를 바꾼 직후 홈 글이 한국어로 남던 것
+        body: ValueListenableBuilder<int>(
+          valueListenable: UiLang.contentRev,
+          builder: (_, rev, _) => KeyedSubtree(key: ValueKey('tab-$_index-$rev'), child: _screens[_index]),
+        ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),

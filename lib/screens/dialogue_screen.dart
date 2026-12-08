@@ -1,3 +1,4 @@
+import 'package:khmer_universe/core/ui_lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -112,7 +113,7 @@ class TodayCut extends StatelessWidget {
     final info = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
       Text(tr(last == null ? '오늘의 컷' : '이어서 읽기'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.kluayMai, letterSpacing: 1)),
       const SizedBox(height: 4),
-      Text('${d.emoji} ${d.title}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.khram)),
+      Text('${d.emoji} ${UiLang.content(d.title) ?? d.title}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.khram)),
       const SizedBox(height: 2),
       Text('${DialogueService.levelLabel(d.region)} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
       const SizedBox(height: 6),
@@ -147,7 +148,7 @@ class _LevelHeader extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
         child: Row(children: [
-          Text(lv, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep)),
+          Text(DialogueService.levelLabel(lv), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep)),
           const SizedBox(width: 8),
           Text(tr(DialogueService.levelKo[lv] ?? lv), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.khram)),
           const SizedBox(width: 8),
@@ -268,7 +269,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
         foregroundColor: AppColors.khram,
         elevation: 0,
         title: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('${d.emoji} ${d.title}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
+          Text('${d.emoji} ${UiLang.content(d.title) ?? d.title}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
           const SizedBox(height: 2),
           Text('${DialogueService.levelLabel(d.region)} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}',
               style: const TextStyle(color: AppColors.thongDeep, fontSize: 10, letterSpacing: 1)),
@@ -361,7 +362,7 @@ class _PlayFull extends StatelessWidget {
           backgroundColor: AppColors.cream,
           foregroundColor: AppColors.khram,
           elevation: 0,
-          title: Text('${dialogue.emoji} ${dialogue.title}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
+          title: Text('${dialogue.emoji} ${UiLang.content(dialogue.title) ?? dialogue.title}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
           actions: const [KoReadingToggleAction(), ThaiFontAction()],
         ),
         body: ValueListenableBuilder<String>(
