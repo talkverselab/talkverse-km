@@ -51,7 +51,7 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
         backgroundColor: AppColors.cream,
         foregroundColor: AppColors.khram,
         elevation: 0,
-        title: Text(tr('새 회화'), style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 16)),
+        title: Text(tr('회화'), style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 16)),
         actions: [
           if (hasR0)
             Padding(
@@ -423,7 +423,7 @@ class _Bubble extends StatelessWidget {
                 Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 13, color: AppColors.khramLight, height: 1.35)),
                 if (t.note.isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text('💡 ${t.note}', style: const TextStyle(fontSize: 11, color: AppColors.kluayMaiDeep, height: 1.35)),
+                  Text('💡 ${UiLang.content(t.note) ?? t.note}', style: const TextStyle(fontSize: 11, color: AppColors.kluayMaiDeep, height: 1.35)),
                 ],
                 if (t.stamp != null) Text(t.stamp!, style: const TextStyle(fontSize: 28)),
               ]),

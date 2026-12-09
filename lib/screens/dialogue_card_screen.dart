@@ -1,3 +1,4 @@
+import 'package:khmer_universe/core/ui_lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -168,7 +169,7 @@ class _CardText extends StatelessWidget {
                 const Divider(height: 2, color: AppColors.thong),
                 const SizedBox(height: 10),
                 Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.khram, height: 1.4)),
-                if (t.note.isNotEmpty) ...[const SizedBox(height: 10), Text('💡 ${t.note}', style: const TextStyle(fontSize: 12, color: AppColors.kluayMaiDeep, height: 1.4))],
+                if (t.note.isNotEmpty) ...[const SizedBox(height: 10), Text('💡 ${UiLang.content(t.note) ?? t.note}', style: const TextStyle(fontSize: 12, color: AppColors.kluayMaiDeep, height: 1.4))],
                 if (t.lemmas.isNotEmpty) ...[const SizedBox(height: 12), LemmaChips(turn: t)],
               ]),
             )
