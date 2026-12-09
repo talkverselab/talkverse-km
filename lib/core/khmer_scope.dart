@@ -15,3 +15,4 @@ const bool kKmFont = false; // 글꼴 고르기(프로필·회화 앱바) — �
 const bool kKmReading = false; // 한글 독음 표시 켜고 끄기(프로필·회화 앱바) — 독음(rd)이 아직 비어 있다
 const bool kKmGenderHint = false; // 「성별에 따라 1인칭·어미가 달라져요」 안내 — 여자판 변환이 아직 없다
 const bool kKmAbout = false; // 프로필 「앱 소개」(절벽구간 설명) — 태국 드라마 말뭉치 수치다
+const bool kKmSceneArt = false; // 회화 장면 그림 — 아직 없다. 없으면 회화 홈 「오늘의 컷」의 그림 칸을 빼고 글만(uk 리뷰 12-09)

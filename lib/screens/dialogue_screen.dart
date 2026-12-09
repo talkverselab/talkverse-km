@@ -1,4 +1,5 @@
 import 'package:khmer_universe/core/ui_lang.dart';
+import '../core/khmer_scope.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -133,7 +134,9 @@ class TodayCut extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(color: AppColors.cream, border: Border.all(color: AppColors.thong), borderRadius: BorderRadius.circular(16), boxShadow: kCutShadow),
-      child: wide
+      child: !kKmSceneArt
+          ? info
+          : wide
           ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [Expanded(flex: 5, child: cut), const SizedBox(width: 14), Expanded(flex: 6, child: info)])
           : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [cut, const SizedBox(height: 10), info]),
     );

@@ -11,7 +11,7 @@
 · B 의 성별(f/m)은 편의 speaker_gender 에 싣는다. 글쓴이 표시(written_by)·줄 출처(draft·gemini)는 싣지 않는다(공개 저장소).
 · 원고 기준표 assets/data/script_rev.json 은 지금 파일로 다시 찍는다(rev 는 그대로, 서버에는 아무것도 올리지 않는다 — 올리기는 tools/script_publish.py).
 """
-import json, os, re, shutil, glob, hashlib
+import json, os, re, shutil, glob, hashlib, pathlib
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = f'{R}/assets/data/dialogues'
 REV = f'{R}/data/newconv/review'
@@ -23,7 +23,9 @@ DOM_KEYS = [
     ('love', '데이트 고백 소개팅 남자친구 여자친구 연인 사귀'),
     ('friends', '친구 모임 파티 생일 노래 축제 언어교류 SNS 채팅 메신저'),
 ]
-EMOJI = {'travel': '🛺', 'work': '💼', 'love': '💕', 'friends': '🍻', 'life': '🏠'}
+EMOJI = {'travel': '🛺', 'work': '💼', 'love': '💗', 'friends': '🤝', 'life': '🏠'}
+_ef = pathlib.Path(__file__).resolve().parents[2] / 'data/newconv/emoji.json'
+EMOJIS = json.load(open(_ef, encoding='utf-8')) if _ef.exists() else {}  # 편마다 이모지 — tools/newconv/pick_emoji.py
 REGION = {'l1': 'R1', 'l2': 'R2', 'l3': 'R3'}
 
 
@@ -72,7 +74,7 @@ def main():
                 hit = next((t for t in turns if core(km) and core(km) in t['th']), turns[-1])
                 hit['note'] = (hit['note'] + '\n' if hit['note'] else '') + note
             j = {'id': e['id'], 'region': REGION[lv], 'island': dom, 'kind': 'short' if lv == 'l1' else 'long', 'purpose': [dom], 'domain': [dom],
-                 'title': e['title'], 'emoji': EMOJI[dom], 'scene': e['scene'], 'where': '', 'speakers': {'A': '{name}', 'B': e['b']},
+                 'title': e['title'], 'emoji': EMOJIS.get(e['id'], EMOJI[dom]), 'scene': e['scene'], 'where': '', 'speakers': {'A': '{name}', 'B': e['b']},
                  'speaker_gender': {'A': 'm', 'B': e['g']}, 'register': 'casual', 'twist': 0, 'flags': [], 'goal': '',
                  'expressions': [c[0] for c in e['chunks']], 'free': free, 'turns': turns}
             p = f'{OUT}/{REGION[lv]}/{dom}/{e["id"]}.json'

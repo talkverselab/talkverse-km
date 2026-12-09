@@ -9,6 +9,7 @@ import 'content_sync.dart';
 import 'learner_prefs.dart';
 import '../core/embed_env.dart';
 import '../core/prefs.dart';
+import '../core/ui_lang.dart';
 
 /// 새 회화(R0~R4, 주제별 JSON) 로더 — 2026-11-03 (일본어앱 이식).
 ///
@@ -158,11 +159,14 @@ class Dialogue {
   }
 
   /// 화면에 보일 장면 설명 — 원고의 「A」(학습자)를 이름(없으면 「나」)으로(일본어앱 111, 사용자 지시 2026-11-17).
-  String get sceneShown => LearnerPrefs.fill(scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerName('A')));
+  String get sceneShown => LearnerPrefs.fill(scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerName('A')), ko: true);
 
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
     if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : '나';
+    // 꼬리표는 화면 글자로(uk 리뷰 12-09): 크메르어 이름 → 한국어 표기(assets/data/dialogues/speakers.json), 다른 화면 언어는 뜻풀이 묶음 → 영어 표기
+    final names = DialogueService.speakerNames[raw];
+    if (names != null) return UiLang.isKo ? names.$1 : (UiLang.content(names.$1) ?? names.$2);
     return raw.replaceAll(RegExp(r'[{}]'), '');
   }
 
@@ -239,6 +243,9 @@ class DialogueService {
     (await Prefs.getInstance()).setString(_prefLevel, lv);
   }
 
+  /// 화자 이름 표기 — 크메르어 → (한국어, 영어). tools 없이 data/i18n/speaker_names.tsv 에서 만든 표.
+  static Map<String, (String, String)> speakerNames = const {};
+
   Future<void> ensureLoaded() async {
     if (_loaded) return;
     final prefs = await Prefs.getInstance();
@@ -246,6 +253,10 @@ class DialogueService {
     _lastOpened = prefs.getString(_prefLast);
     _done.addAll(prefs.getStringList(_prefDone) ?? const []);
     await _readAll();
+    try {
+      final m = json.decode(await tvBundle.loadString('assets/data/dialogues/speakers.json')) as Map<String, dynamic>;
+      speakerNames = {for (final e in m.entries) e.key: ((e.value as List)[0] as String, (e.value as List)[1] as String)};
+    } catch (_) {}
     _loaded = true;
     // 서버에 더 새 원고가 있으면 뒤에서 받아 다시 읽는다(없거나 실패하면 그대로) — 2026-11-18 일본어앱 113·114 와 같게
     ScriptSync.instance.refresh().then((changed) async {

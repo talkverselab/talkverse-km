@@ -1,3 +1,4 @@
+import '../core/ui_lang.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart' hide Text;
@@ -87,7 +88,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
           children: [
             Text(tr('절벽 단어'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
             const SizedBox(height: 2),
-            Text(trf('회화 빈도 {0}위 · {1}어 단원 · 탭하면 발음', [kWordCap, kUnit]), style: const TextStyle(fontSize: 10, letterSpacing: 1)),
+            Text(trf('빈도 {0}위 · {1}어 단원 · 탭하면 발음', [kWordCap, kUnit]), style: const TextStyle(fontSize: 10, letterSpacing: 1)),
           ],
         ),
       ),
@@ -271,7 +272,7 @@ class _WordTile extends StatelessWidget {
                   child: Text(w.word, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.khram)),
                 ),
                 if (w.ko.isNotEmpty)
-                  Text(tr(w.ko), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: AppColors.khramLight)),
+                  Text(UiLang.isKo ? w.ko : (UiLang.content(w.ko) ?? w.ko), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: AppColors.khramLight)),
               ],
             );
           },
