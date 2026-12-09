@@ -158,3 +158,12 @@ _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「�
 - 언어를 바꾸면 뜻풀이를 받은 뒤 홈을 다시 그림(`UiLang.contentRev`, main_screen 의 ValueListenableBuilder).
 - 화면 컷 2차 `~/talkverse/READY/shots/km/`(README). 빌드 5 https://apps.talkverse.uk/Qqm4o/1163 · **빌드 6(0.1.0+6) https://apps.talkverse.uk/Qqm4o/1189**.
 - 서버 목록 rev 30(화면 문구 20개 다시 올림).
+
+## 12-09 — uk 2차 리뷰 고침 · 빌드 7
+
+- 빈칸 기호: `LearnerPrefs.fill` — 이름이 없으면 크메르어 줄 អាឡិច/ស្តេឡា, 한국어 화면 알렉스/스텔라(조사 이/가·을/를·은/는·과/와·이에요/예요 맞춤), 다른 화면 언어 Alex/Stella(조사는 그대로 둬야 뜻풀이 이름 틀이 맞는다). {country}{city}{lang} 은 한국·서울·한국어.
+- 편 이모지: `tools/newconv/pick_emoji.py` → `data/newconv/emoji.json`(to_app.py 가 읽음). 술잔은 표지로 쓰지 않는다.
+- 화자 꼬리표: `data/i18n/speaker_names.tsv`(크메르어·한국어·영어 66명) → `assets/data/dialogues/speakers.json`, 다른 화면 언어는 `content_tr/<코드>/speakers.json`(뜻풀이 묶음). 새 화자가 생기면 표에 더할 것.
+- 장면 그림 없음 → `kKmSceneArt = false` 로 회화 홈 「오늘의 컷」 그림 칸을 뺌.
+- 절벽 단어 낱말 뜻은 화면 문구 표를 거치지 않고 뜻풀이 묶음만 본다(NOTICES 12-09 05:20).
+- 서버 rev 31. **빌드 7(0.1.0+7) https://apps.talkverse.uk/Qqm4o/1192**.
