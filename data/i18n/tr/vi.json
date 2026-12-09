@@ -41,7 +41,6 @@
 "9자": "9 chữ",
 "Apple로 계속하기": "Tiếp tục với Apple",
 "Apple로 로그인": "Đăng nhập bằng Apple",
-"Day 1 · 입문": "Day 1 · Nhập môn",
 "GitHub 최신 빌드 확인 · 내려받아 설치": "Kiểm tra bản dựng mới nhất trên GitHub · Tải về và cài đặt",
 "Google로 계속하기": "Tiếp tục với Google",
 "Google로 로그인": "Đăng nhập bằng Google",
@@ -972,6 +971,7 @@
 "매월 자동 갱신 · 언제든 해지": "Tự động gia hạn hằng tháng · Hủy bất cứ lúc nào",
 "3개월마다 자동 갱신 · 언제든 해지": "Tự động gia hạn mỗi 3 tháng · Hủy bất cứ lúc nào",
 "매년 자동 갱신 · 언제든 해지": "Tự động gia hạn hằng năm · Hủy bất cứ lúc nào",
-"빈도 {0}위 · {1}어 단원 · 탭하면 발음": "Tần suất {0} từ · mỗi bài {1} từ · chạm để nghe"
+"빈도 {0}위 · {1}어 단원 · 탭하면 발음": "Tần suất {0} từ · mỗi bài {1} từ · chạm để nghe",
+"1일째 · 입문": "Ngày 1 · Nhập môn"
 }
 }

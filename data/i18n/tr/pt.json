@@ -41,7 +41,6 @@
 "9자": "9 letras",
 "Apple로 계속하기": "Continuar com a Apple",
 "Apple로 로그인": "Entrar com a Apple",
-"Day 1 · 입문": "Dia 1 · Introdução",
 "GitHub 최신 빌드 확인 · 내려받아 설치": "Verificar o build mais recente no GitHub · baixar e instalar",
 "Google로 계속하기": "Continuar com o Google",
 "Google로 로그인": "Entrar com o Google",
@@ -972,6 +971,7 @@
 "매월 자동 갱신 · 언제든 해지": "Renovação automática todo mês · cancele quando quiser",
 "3개월마다 자동 갱신 · 언제든 해지": "Renovação automática a cada 3 meses · cancele quando quiser",
 "매년 자동 갱신 · 언제든 해지": "Renovação automática todo ano · cancele quando quiser",
-"빈도 {0}위 · {1}어 단원 · 탭하면 발음": "Frequência até a posição {0} · unidades de {1} palavras · toque para ouvir"
+"빈도 {0}위 · {1}어 단원 · 탭하면 발음": "Frequência até a posição {0} · unidades de {1} palavras · toque para ouvir",
+"1일째 · 입문": "Dia 1 · Iniciante"
 }
 }
