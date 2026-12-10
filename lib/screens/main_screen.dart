@@ -51,7 +51,8 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _index = 0;
 
-  static final List<Widget> _screens = [
+  // 화면 언어를 바꾸면 새로 만든다(getter) — 전역 navigatorKey 가 Navigator 를 옮겨 붙여 옛 인스턴스가 한국어로 남던 것(NOTICES 12-10 16:40, fil)
+  List<Widget> get _screens => [
     HomeScreen(),
     if (kKmStory) LearnScreen(),
     ProgressScreen(),
@@ -88,7 +89,7 @@ class _MainScreenState extends State<MainScreen> {
         // 뜻풀이 묶음을 새로 받으면 탭 화면을 다시 만든다 — 화면 언어를 바꾼 직후 홈 글이 한국어로 남던 것
         body: ValueListenableBuilder<int>(
           valueListenable: UiLang.contentRev,
-          builder: (_, rev, _) => KeyedSubtree(key: ValueKey('tab-$_index-$rev'), child: _screens[_index]),
+          builder: (_, rev, _) => KeyedSubtree(key: ValueKey('tab-$_index-$rev-${UiLang.code}'), child: _screens[_index]),
         ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _index,
@@ -152,7 +153,7 @@ class _MainScreenState extends State<MainScreen> {
                   ),
                 ),
                 const VerticalDivider(width: 1, color: AppColors.thong),
-                SizedBox(width: left, child: IndexedStack(index: _index, children: _screens)),
+                SizedBox(width: left, child: IndexedStack(key: ValueKey(UiLang.code), index: _index, children: _screens)),
                 const VerticalDivider(width: 1, color: AppColors.thong),
                 Expanded(
                   child: ClipRect(
@@ -306,7 +307,7 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 10),
-                const _QuickMenuRow(),
+                _QuickMenuRow(key: ValueKey(UiLang.code)),
                 const SizedBox(height: 22),
                 Row(
                   children: [
@@ -459,7 +460,7 @@ class _TodayTasks extends StatelessWidget {
 
 /// 퀵메뉴 — 자주 쓰는 코너 바로가기 (바로 문장이 첫 자리).
 class _QuickMenuRow extends StatelessWidget {
-  const _QuickMenuRow();
+  const _QuickMenuRow({super.key});
 
   @override
   Widget build(BuildContext context) {

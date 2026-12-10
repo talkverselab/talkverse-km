@@ -3,7 +3,8 @@
 _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「타갈로그어 캄보디아어 세션 추가 … 저장소 새로 만들기 깃새로 만들기」). 12-08 사용자 결정: 소수언어 수준 · 라오어앱 복제 · 첫 빌드를 Zealot 과 TestFlight 에 올림._
 
 ## ★ 현재 상태 (2026-12-10 세션 닫음, uk 전달 사용자 지시)
-- **최종 빌드 9(0.1.0+9)** https://apps.talkverse.uk/Qqm4o/1230 (12-10 uk 점검 뒤: 화면 언어 바꿔도 내려받기 화면 다시 안 나옴 · 스토어 확인 10초 제한 · 홈 타일 이름 글자 줄여 한 줄로). 그 전 빌드 8 https://apps.talkverse.uk/Qqm4o/1218 — 크메르어 회화 150편·절벽 낱말 1,445·화면 문구 20개 언어·뜻풀이 19개 언어. uk 화면 판정 「km 화면 통과(3차)」. PC 백업·BUILD_DONE 적음. iOS 는 빌드 1 뒤로 안 올림.
+- **빌드 10(0.1.0+10) https://apps.talkverse.uk/Qqm4o/1327 — PC 백업은 미룸(NOTICES 14:05). 12-10 uk 영어 네 곳 확인 중 사용자 지시로 멈춤)**: 영어 화면 「1 episodes」→「1 episode」(trf) · 화면 언어를 바꾸면 탭 화면·퀵메뉴를 새로 그림(NOTICES 16:40, _screens getter·언어 열쇠). 언어감각·어근·글자 메뉴는 km 에 없음, 「프로+OPI」 상품은 kKmSpeaking 꺼져 숨겨져 있음. **남은 것: 영어 화면 컷을 실제로 찍어 한글 남은 곳 찾기** — `integration_test/en_check_test.dart`(HANGUL: 줄을 찍음)를 `python3 tools/pane_shots.py <UDID> ~/talkverse/READY/shots/km/en_check integration_test/en_check_test.dart` 로, 줄 서기 `wait_turn.sh km` 뒤. READY/km.md 에 결과 한 줄.
+- 그 전 **빌드 9(0.1.0+9)** https://apps.talkverse.uk/Qqm4o/1230 (12-10 uk 점검 뒤: 화면 언어 바꿔도 내려받기 화면 다시 안 나옴 · 스토어 확인 10초 제한 · 홈 타일 이름 글자 줄여 한 줄로). 그 전 빌드 8 https://apps.talkverse.uk/Qqm4o/1218 — 크메르어 회화 150편·절벽 낱말 1,445·화면 문구 20개 언어·뜻풀이 19개 언어. uk 화면 판정 「km 화면 통과(3차)」. PC 백업·BUILD_DONE 적음. iOS 는 빌드 1 뒤로 안 올림.
 - **서버 원고 rev 34**(`script/km`, 회화+화면 문구) · 뜻풀이 묶음 `script/km/i18n_content/<코드>.json` 19개. TR_DONE·MENU_DONE 적음(메뉴 표와 다른 것은 「빈도 … 단원」 머리 등 자기 문구 몇 줄뿐).
 - 12-10 점검(uk): 화면에 나오는 한국어 내용 4,040문장이 19개 언어 원고에 모두 있음 · 화면 문구 20개 언어 빠짐 0 · 문법·언어감각·글자/발음·코스 본문은 메뉴가 꺼져 화면에 안 나옴(켤 때 번역 필요) · 로그인 동의 문구·약관·방침 링크 있음 · 탭 이름 tr(const 아님) · 한글 독음 키 없음(rd 비어 있음).
 - 작업 폴더 깨끗, flutter clean 함, 시뮬레이터 꺼짐.
