@@ -620,15 +620,19 @@ class _MenuTile extends StatelessWidget {
             children: [
               GoldEmblem(text: item.emblem, size: 44, color: item.color),
               const SizedBox(height: 8),
-              Text(
-                item.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.khram,
+              // 긴 낱말(독일어 합성어 등)은 끊지 않고 글자를 줄여 한 줄에(NOTICES 12-10 00:40)
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  item.label,
+                  maxLines: 1,
+                  softWrap: false,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.khram,
+                  ),
                 ),
               ),
               const SizedBox(height: 2),

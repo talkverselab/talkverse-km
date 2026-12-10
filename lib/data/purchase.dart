@@ -100,8 +100,9 @@ class Purchase {
   static Future<bool> reloadProducts() async {
     if (kIsWeb || !(Platform.isIOS || Platform.isAndroid)) return false;
     try {
-      if (!await InAppPurchase.instance.isAvailable()) return false;
-      final r = await InAppPurchase.instance.queryProductDetails({for (final x in plans) x.id}).timeout(const Duration(seconds: 15));
+      // 스토어 확인 전체를 10초로 묶는다 — 넘으면 「다시 시도 / 닫기」(NOTICES 12-10 04:30)
+      if (!await InAppPurchase.instance.isAvailable().timeout(const Duration(seconds: 10))) return false;
+      final r = await InAppPurchase.instance.queryProductDetails({for (final x in plans) x.id}).timeout(const Duration(seconds: 10));
       products.value = {for (final d in r.productDetails) d.id: d};
       return products.value.isNotEmpty;
     } catch (_) {
