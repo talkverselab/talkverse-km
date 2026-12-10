@@ -2,6 +2,13 @@
 
 _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「타갈로그어 캄보디아어 세션 추가 … 저장소 새로 만들기 깃새로 만들기」). 12-08 사용자 결정: 소수언어 수준 · 라오어앱 복제 · 첫 빌드를 Zealot 과 TestFlight 에 올림._
 
+## ★ 현재 상태 (2026-12-10 세션 닫음, uk 전달 사용자 지시)
+- **최종 빌드 8(0.1.0+8)** https://apps.talkverse.uk/Qqm4o/1218 — 크메르어 회화 150편·절벽 낱말 1,445·화면 문구 20개 언어·뜻풀이 19개 언어. uk 화면 판정 「km 화면 통과(3차)」. PC 백업·BUILD_DONE 적음. iOS 는 빌드 1 뒤로 안 올림.
+- **서버 원고 rev 34**(`script/km`, 회화+화면 문구) · 뜻풀이 묶음 `script/km/i18n_content/<코드>.json` 19개. TR_DONE·MENU_DONE 적음(메뉴 표와 다른 것은 「빈도 … 단원」 머리 등 자기 문구 몇 줄뿐).
+- 작업 폴더 깨끗, flutter clean 함, 시뮬레이터 꺼짐.
+- **남은 것**: ① 회화 장면 그림·낱말 그림 없음(`kKmSceneArt=false`) ② 한글 독음(rd) 없음 ③ 여자판(បាទ→ចាស) 없음 ④ iOS 빌드 8 미업로드(`bash tools/ios_release.sh`, 빌드 번호 올림) ⑤ 글자 메뉴 — 태국어 틀 + 크메르 자료(READY/km.md 12-08 22:05 검토 메모) ⑥ 크메르 글꼴 ⑦ 번역 원어민 확인(특히 my·lo·mn·kk 화자 표기·공손체) ⑧ 기존 테스트 실패 5개(curriculum_stage·curriculum_width·opi·tone_drill×2, 라오어앱과 같음) ⑨ (사용자) TestFlight 내부 테스트 그룹에 본인 추가.
+- **다시 열면**: `screen -dmS rc-km-lab ~/logs/rc/start_km_lab.sh` → `~/talkverse/CHANGES.md`·`VI_STANDARD.md`·이 파일 순서로 읽고 위 남은 것 중 사용자가 고른 것부터.
+
 ## 세션·저장소
 - 폴더 `~/talkverse/km` · GitHub `talkverselab/talkverse-km`(공개, README 만 있음) · jhaha 계정 · screen `rc-km-lab` · 재시작 `~/logs/rc/start_km_lab.sh`(원격 제어 이름 「캄보디아어앱」).
 - 저장소 안에 CLAUDE.md 는 만들지 않는다. 운영 사실은 이 파일에 적는다.
