@@ -18,6 +18,8 @@ class ContentStore {
   static final ContentStore instance = ContentStore._();
 
   static const _remote = 'https://raw.githubusercontent.com/talkverselab/talkverse-th/master/';
+  /// km 은 끈다 — 이 주소는 태국어앱 저장소다(외부 리뷰 12-13). km 내용 갱신은 서버 원고(ScriptSync) 하나로 한다.
+  static const remoteOn = false;
   static const _manifest = 'assets/data/content_manifest.json';
 
   /// 새 콘텐츠를 받으면 올라간다 — 화면·서비스가 듣고 다시 읽는다.
@@ -40,6 +42,10 @@ class ContentStore {
       final root = await _root();
       final local = File('${root.path}/manifest.json');
       activeVersion = bundledVersion;
+      if (!remoteOn) {
+        if (await root.exists()) await root.delete(recursive: true); // 옛 빌드가 받아 둔 태국어 파일 지우기
+        return;
+      }
       if (await local.exists()) {
         final l = await _readManifest(await local.readAsString());
         final lv = (l['version'] as num?)?.toInt() ?? 0;
@@ -78,6 +84,7 @@ class ContentStore {
 
   /// 원격 manifest 와 비교해 바뀐 파일만 받는다. 받은 게 있으면 true.
   Future<bool> refresh() async {
+    if (!remoteOn) return false;
     try {
       final remote = await _readManifest(await _get('$_remote$_manifest?t=${DateTime.now().millisecondsSinceEpoch ~/ 60000}'));
       final rv = (remote['version'] as num?)?.toInt() ?? 0;

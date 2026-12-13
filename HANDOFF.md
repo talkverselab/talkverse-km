@@ -2,6 +2,14 @@
 
 _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「타갈로그어 캄보디아어 세션 추가 … 저장소 새로 만들기 깃새로 만들기」). 12-08 사용자 결정: 소수언어 수준 · 라오어앱 복제 · 첫 빌드를 Zealot 과 TestFlight 에 올림._
 
+## ★ 12-13 외부 앱 리뷰 수정 (uk 전달, 사용자 지시) — 빌드 11 https://apps.talkverse.uk/Qqm4o/1375 (PC 백업 끝, iOS 안 올림)
+- 지시 `RELAY_from_uk_20261213.md`(리뷰 `~/talkverse/READY/app_review_26_20261213.md` 3·4·5장 km 줄, high·mid 전부).
+- **고침**: 구매·복원 예외와 복원 20초 제한 · 기한 지난 구독은 「복원됨」 아님 · 안드로이드 구독 기한(스토어가 돌려준 구독은 오늘+3일, 켤 때 조용히 복원) · 다른 구독으로 바꿀 때 기존 구독 넘김(ChangeSubscriptionParam) · 영수증 400 만 버림 · 종합 이용권 공용 칸은 합쳐 씀 · 결제창 X·빈 묶음 숨김·해지 안내 「설정 →」 · 「N% 열람하면 환불 안 됨」→「환불은 스토어 정책」 · 이메일 로그인은 「심사용 데모 계정으로 로그인」 · usage_log 공용 원본(로그인 때만, 로그아웃·탈퇴 때 clear) · 로그인·탈퇴 요청 15초 제한 · 탈퇴 창에 「구독은 스토어에서 따로 해지」 · 내려받기 화면은 묻고 받기(「나중에」는 정말 멈춤) · 시작 대기(원고 6초·그림 목록 10초)·main 예외 · 앱이 뒤로 가면 소리 멈춤 · 좌우 시스템 여백·경첩 비키기(ko 방식) · 홈 불꽃=실제 연속 일수, 눌러도 아무 일 없던 사람 동그라미 뺌, 프로필 이름=학습자 이름 · 진행 탭을 새 회화 150편·공부한 날로 · 회화 화면의 태국어 묶음(어말조사·문장 플래시카드·실전 구어) 가림 · GitHub 태국어 저장소 내용 갱신 끔(받아 둔 것 지움) · 원고 받기는 staging 에 다 받은 뒤 한꺼번에 · 기기에 크메르어 음성이 없으면 안내 줄(lo 방식) · Noto Sans Khmer 글꼴을 넣어 기본으로, 크메르어 줄 높이 1.65·굵기 700 이하 · 안드로이드 설치 권한·자체 업데이트 코드·FileProvider·마이크 권한 뺌 · 방침 링크를 태국어앱 주소 → 공용 talkverse.uk/privacy/ · 심사 메모·스토어 글을 km 사실로 다시 씀.
+- **해당 없음 1**: 뒤로 가기 처리(마이크 화면은 꺼져 있고 회화는 뒤로 가도 잃는 것 없음). Gradle 은 M6 Flutter 3.50.1 이 8.14 를 거절해 **Gradle 9.3.1·AGP 9.1.1·Kotlin 2.4.0** 으로 올렸다(lo 와 같은 꼴, kotlin-android·kotlinOptions 뺌).
+- **남김 4**: iOS PrivacyInfo.xcprivacy · iOS 권한 창 다국어(InfoPlist.strings, pbxproj 편집 필요 — iOS 는 이번에 안 올림. iOS 를 낼 때 speech_to_text·record 묶음을 빼면 마이크 설명도 없앨 수 있음) · 릴리스 서명 키(키 파일 없음, 새로 만들지 않음 — 사용자 결정) · km 전용 개인정보처리방침 페이지(talkverse.uk/talkverse/km/privacy 404 — uk).
+- **L0 상황 지도: 해당 없음** — km 의 L0 과정은 태국어 자료라 메뉴가 꺼져 있다(kKmBasics=false). 그림 지도 auth.talkverse.uk/art/map/km/l0_town.jpg 는 서버에 있으니 크메르어 L0 문장이 생기면 ko l0_map.dart 방식으로 넣는다.
+- 새 화면 문구 6개 20개 언어(2개는 ko 번역 그대로) → 서버 원고 rev 35. 시험 실패 5개는 옛 그대로.
+
 ## ★ 현재 상태 (2026-12-10 세션 닫음, uk 전달 사용자 지시)
 - **빌드 10(0.1.0+10) https://apps.talkverse.uk/Qqm4o/1327 — PC 백업은 미룸(NOTICES 14:05). 12-10 uk 영어 네 곳 확인 중 사용자 지시로 멈춤)**: 영어 화면 「1 episodes」→「1 episode」(trf) · 화면 언어를 바꾸면 탭 화면·퀵메뉴를 새로 그림(NOTICES 16:40, _screens getter·언어 열쇠). 언어감각·어근·글자 메뉴는 km 에 없음, 「프로+OPI」 상품은 kKmSpeaking 꺼져 숨겨져 있음. **남은 것: 영어 화면 컷을 실제로 찍어 한글 남은 곳 찾기** — `integration_test/en_check_test.dart`(HANGUL: 줄을 찍음)를 `python3 tools/pane_shots.py <UDID> ~/talkverse/READY/shots/km/en_check integration_test/en_check_test.dart` 로, 줄 서기 `wait_turn.sh km` 뒤. READY/km.md 에 결과 한 줄.
 - 그 전 **빌드 9(0.1.0+9)** https://apps.talkverse.uk/Qqm4o/1230 (12-10 uk 점검 뒤: 화면 언어 바꿔도 내려받기 화면 다시 안 나옴 · 스토어 확인 10초 제한 · 홈 타일 이름 글자 줄여 한 줄로). 그 전 빌드 8 https://apps.talkverse.uk/Qqm4o/1218 — 크메르어 회화 150편·절벽 낱말 1,445·화면 문구 20개 언어·뜻풀이 19개 언어. uk 화면 판정 「km 화면 통과(3차)」. PC 백업·BUILD_DONE 적음. iOS 는 빌드 1 뒤로 안 올림.

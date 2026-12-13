@@ -6,6 +6,7 @@ import '../core/tr_text.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
+import '../services/achievements.dart';
 import '../services/learner_prefs.dart';
 import '../main.dart';
 import '../widgets/thai_decor.dart';
@@ -256,18 +257,13 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const StreakChip(days: 1),
-                    const SizedBox(width: 8),
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: AppColors.cream,
-                        border: Border.all(color: AppColors.thong),
-                        shape: BoxShape.circle,
+                    // 실제 연속 학습 일수(회화를 끝낸 날 등 Achieve.touch) — 0 이면 칩을 숨긴다. 눌러도 아무 일 없던 사람 동그라미는 뺐다(외부 리뷰 12-13)
+                    ValueListenableBuilder<int>(
+                      valueListenable: Achieve.tick,
+                      builder: (_, _, _) => FutureBuilder<AchSnapshot>(
+                        future: Achieve.snapshot(),
+                        builder: (_, s) => (s.data?.streak ?? 0) > 0 ? StreakChip(days: s.data!.streak) : const SizedBox.shrink(),
                       ),
-                      child: const Icon(Icons.person,
-                          color: AppColors.kluayMai, size: 20),
                     ),
                   ],
                 ),

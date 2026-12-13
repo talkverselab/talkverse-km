@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../core/platform.dart';
@@ -39,8 +40,18 @@ class TtsService {
     _tts.setCompletionHandler(() => _speaking = null);
     _tts.setCancelHandler(() => _speaking = null);
     _tts.setErrorHandler((msg) => _speaking = null);
+    try {
+      final ok = await _tts.isLanguageAvailable('km-KH');
+      voiceReady.value = ok == true || ok == 1;
+    } catch (_) {
+      voiceReady.value = false;
+    }
     _initialized = true;
   }
+
+  /// 이 기기에 크메르어 음성이 있는가 — 없으면 읽지 않고(다른 언어 음성으로 크메르 글자를 읽히지 않는다) 화면이 안내를 띄운다(lo 와 같음, 외부 리뷰 12-13).
+  final ValueNotifier<bool> voiceReady = ValueNotifier(true);
+  Future<void> probe() => _ensureInit();
 
   /// th 보이스 중 이름에 male/female 힌트가 있는 것을 1회 스캔.
   Future<void> _scanVoices() async {
@@ -98,6 +109,7 @@ class TtsService {
     await _ensureInit();
     await _tts.stop();
     _speaking = null;
+    if (!voiceReady.value) return;
     final seq = ++_requestSeq;
     await Future.delayed(playDelay);
     if (seq != _requestSeq) return; // 지연 중 새 요청이 오면 이전 요청은 버린다

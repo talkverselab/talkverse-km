@@ -9,7 +9,7 @@ import '../core/theme.dart';
 class Legal {
   Legal._();
   static const terms = 'https://talkverse.uk/terms/';
-  static const privacy = 'https://talkverse.uk/talkverse/th/privacy/';
+  static const privacy = 'https://talkverse.uk/privacy/'; // km 전용 페이지가 아직 없다(talkverse/km/privacy 404) — 공용 방침
   static Future<void> open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 }
 

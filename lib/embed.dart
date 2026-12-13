@@ -10,6 +10,7 @@ import 'data/db/seed_loader.dart';
 import 'data/entitlement.dart';
 import 'data/purchase.dart';
 import 'screens/main_screen.dart';
+import 'core/platform.dart';
 import 'screens/sync_screen.dart';
 import 'services/auth_service.dart';
 import 'services/cliff_service.dart';
@@ -62,7 +63,12 @@ Future<void> embedInit({bool standalone = false}) async {
     await ScriptSync.instance.refresh().timeout(ScriptSync.startupWait);
   } catch (_) {}
   // 그림(장면 컷·단어 그림)·회화 음성 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작
-  _syncFirst = await ContentSync.instance.init(large: _isTablet(), female: LearnerPrefs.isFemale);
+  try {
+    // 느린 망에서 시작 화면에 오래 머물지 않게 10초까지만(외부 리뷰 12-13) — 넘으면 묶인 내용으로 먼저 연다
+    _syncFirst = await ContentSync.instance.init(large: _isTablet(), female: LearnerPrefs.isFemale).timeout(const Duration(seconds: 10));
+  } catch (_) {
+    _syncFirst = false;
+  }
   // 콘텐츠만 바뀐 수정은 APK 없이 받는다 — 받으면 화면들이 revision 을 듣고 다시 읽는다.
   ContentStore.instance.refresh();
   DevNotes.instance.flushQueue();
@@ -111,7 +117,8 @@ class ThaiUniverseApp extends StatelessWidget {
             final mq = MediaQuery.of(context);
             return MediaQuery(
               data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-              child: DevNoteOverlay(child: child ?? const SizedBox.shrink()),
+              // 듀오 옆 상태 표시줄 등 좌우 시스템 여백·경첩을 앱 틀 한 곳에서 비킨다(외부 리뷰 12-13, ko 4525dd6)
+              child: Builder(builder: (c) => avoidDisplayFeatures(c, DevNoteOverlay(child: child ?? const SizedBox.shrink()))),
             );
           },
           home: _FirstLang(child: syncFirst && !SyncScreen.passed ? const SyncScreen(next: MainScreen()) : const MainScreen()),

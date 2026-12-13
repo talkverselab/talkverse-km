@@ -1,7 +1,7 @@
 name: khmer_universe
 description: "크메르어유니버스 — 한국 화자 크메르어 학습 앱"
 publish_to: 'none'
-version: 0.1.0+10
+version: 0.1.0+11
 
 environment:
   sdk: ^3.11.5
@@ -24,6 +24,7 @@ dependencies:
   crypto: ^3.0.8
   in_app_purchase: ^3.3.1
   in_app_purchase_storekit: ^0.4.16
+  in_app_purchase_android: ^0.5.5
   path_provider: ^2.1.4
   video_player: ^2.14.1  # 언어감각 회차 영상(일본어앱과 같은 판, 2026-11-19)
 
@@ -59,6 +60,10 @@ flutter:
   uses-material-design: true
 
   fonts:
+    # 크메르 글꼴 — Noto Sans Khmer(가변, OFL assets/fonts/OFL_notosanskhmer.txt). 앱 기본(외부 리뷰 12-13)
+    - family: NotoSansKhmer
+      fonts:
+        - asset: assets/fonts/NotoSansKhmer.ttf
     # 태국어 글꼴 선택(lib/core/thai_font.dart) — Grok 추천 3종(2026-11-02), 모두 OFL(assets/fonts/OFL_*.txt)
     - family: Sarabun
       fonts:

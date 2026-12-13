@@ -80,25 +80,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        tr('학습자'),
+                      ValueListenableBuilder<String>(valueListenable: LearnerPrefs.name, builder: (_, n, _) => Text(
+                        n.trim().isEmpty ? tr('학습자') : n.trim(),
                         style: TextStyle(
                           color: AppColors.cream,
                           fontSize: 20,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 2,
                         ),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        tr('1일째 · 입문'),
-                        style: TextStyle(
-                          color: AppColors.thongBright,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 2,
-                        ),
-                      ),
+                      )),
                     ],
                   ),
                 ),
@@ -207,7 +197,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _SettingItem(
                 icon: Icons.privacy_tip_outlined,
                 title: tr('개인정보처리방침'),
-                subtitle: 'talkverse.uk/talkverse/th/privacy',
+                subtitle: 'talkverse.uk/privacy',
                 onTap: () => Legal.open(Legal.privacy)),
             _SettingItem(
                 icon: Icons.copyright,

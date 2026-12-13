@@ -20,13 +20,19 @@ class SyncScreen extends StatefulWidget {
 
 class _SyncScreenState extends State<SyncScreen> {
   bool _left = false;
+  bool _started = false; // 묻고 나서 받는다 — 크기를 보이고 「지금 받기 / 나중에」(외부 리뷰 12-13)
 
-  @override
-  void initState() {
-    super.initState();
+  void _start() {
+    setState(() => _started = true);
     ContentSync.instance.download().then((_) {
       if (mounted && !_left) _go();
     });
+  }
+
+  /// 「나중에」 = 받기를 정말 멈추고 앱을 연다(다음 실행 때 다시 묻는다).
+  void _later() {
+    ContentSync.instance.cancel();
+    _go();
   }
 
   void _go() {
@@ -61,15 +67,23 @@ class _SyncScreenState extends State<SyncScreen> {
                   const SizedBox(height: 22),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
-                    child: LinearProgressIndicator(value: p.total == 0 ? null : p.ratio, minHeight: 10, backgroundColor: AppColors.creamDeep, color: AppColors.kluayMai),
+                    child: LinearProgressIndicator(value: !_started ? 0 : p.total == 0 ? null : p.ratio, minHeight: 10, backgroundColor: AppColors.creamDeep, color: AppColors.kluayMai),
                   ),
                   const SizedBox(height: 10),
                   Text('${p.done} / ${p.total}   ·   ${trf('그림 {0}장 · 약 {1}MB', [n, mb])}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: AppColors.thongDeep)),
                   const SizedBox(height: 28),
+                  if (!_started) ...[
+                    FilledButton(
+                      onPressed: _start,
+                      style: FilledButton.styleFrom(backgroundColor: AppColors.kluayMai, foregroundColor: Colors.white, shape: const StadiumBorder()),
+                      child: Text(tr('지금 받기'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
                   OutlinedButton(
-                    onPressed: _go,
+                    onPressed: _later,
                     style: OutlinedButton.styleFrom(foregroundColor: AppColors.khram, side: const BorderSide(color: AppColors.thong), shape: const StadiumBorder()),
-                    child: Text(tr('나중에 — 앱 먼저 열기(뒤에서 계속 받음)'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                    child: Text(tr('나중에'), style: const TextStyle(fontWeight: FontWeight.w700)),
                   ),
                 ]),
               ),

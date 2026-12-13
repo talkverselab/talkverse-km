@@ -958,7 +958,6 @@
 "🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} jours d'affilée · {1} jours d'étude",
 "🗣 이렇게 낸다": "🗣 Comment le prononcer",
 "{0}님, 오늘도 크메르어 한 걸음": "{0}, un pas de plus en khmer aujourd'hui",
-"「출처를 알 수 없는 앱 설치」를 허용해 주세요. 방금 연 설정에서 크메르어유니버스를 켠 뒤 아래 「설치」를 다시 누르면 됩니다.": "Veuillez autoriser « Installer des applis inconnues ». Activez Univers khmer dans les réglages qui viennent de s'ouvrir, puis touchez de nouveau « Installer » ci-dessous.",
 "로그인은 선택입니다. 계정 하나로 크메르어유니버스와 Talkverse 언어 앱·한자유니버스, talkverse.uk 를 함께 씁니다.": "La connexion est facultative. Un seul compte sert pour Univers khmer, les applis de langues Talkverse, l'Univers des sinogrammes et talkverse.uk.",
 "오늘도 크메르어 한 걸음": "Un pas de plus en khmer aujourd'hui",
 "이 말을 크메르어로 해 보세요": "Dites ceci en khmer",
@@ -972,7 +971,12 @@
 "3개월마다 자동 갱신 · 언제든 해지": "Renouvellement automatique tous les 3 mois · résiliable à tout moment",
 "매년 자동 갱신 · 언제든 해지": "Renouvellement automatique chaque année · résiliable à tout moment",
 "빈도 {0}위 · {1}어 단원 · 탭하면 발음": "Fréquence jusqu’au rang {0} · unités de {1} mots · touchez pour écouter",
-"1일째 · 입문": "Jour 1 · Débutant",
-"Day 1 · 입문": "Jour 1 · Débutant"
+"Day 1 · 입문": "Jour 1 · Débutant",
+"지금 받기": "Télécharger maintenant",
+"심사용 데모 계정으로 로그인": "Se connecter avec le compte démo de vérification",
+"구독은 계정을 지워도 해지되지 않아요. App Store 나 Google Play 에서 따로 해지해 주세요.": "Supprimer le compte ne résilie pas les abonnements. Résiliez-les séparément dans l’App Store ou Google Play.",
+"이 기기에는 크메르어 음성이 없어 소리가 나지 않아요. 글로 읽어 주세요.": "Cet appareil n’a pas de voix khmère, il n’y a donc pas de son. Lisez plutôt le texte.",
+"구독 해지: 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소": "Résilier l'abonnement : Réglages → votre nom (identifiant Apple) → Abonnements → Talkverse → Annuler l'abonnement",
+"환불은 구입한 스토어(App Store · Google Play)의 정책에 따릅니다.": "Les remboursements suivent la politique de la boutique où vous avez acheté (App Store · Google Play)."
 }
 }

@@ -10,6 +10,7 @@ import '../core/platform.dart';
 import '../core/thai_font.dart';
 import '../core/theme.dart';
 import '../screens/dialogue_card_screen.dart';
+import '../services/tts_service.dart';
 import '../services/art_service.dart';
 import '../services/content_sync.dart';
 import '../services/dialogue_service.dart';
@@ -20,9 +21,16 @@ import '../services/ko_reading.dart';
 import 'lemma_chips.dart';
 import 'lemma_text.dart';
 
-/// 태국어 본문 글꼴(설정의 태국어 폰트 적용) — 다른 위젯도 같은 헬퍼를 쓴다.
-TextStyle thStyle({double fontSize = 16, FontWeight fontWeight = FontWeight.w800, Color color = AppColors.khram, double height = 1.35}) =>
-    TextStyle(fontSize: fontSize, fontWeight: fontWeight, color: color, height: height, fontFamily: ThaiFontPrefs.family, fontFamilyFallback: AppTheme.fontFallback);
+/// 크메르어 본문 글꼴 — 다른 위젯도 같은 헬퍼를 쓴다.
+/// 크메르 글자는 아래 붙는 자음·위아래 부호로 위아래가 높아 줄 높이 1.65 이상, 굵기 700 이하로 둔다(외부 리뷰 12-13 — 윗줄·아랫줄 부호가 닿지 않게).
+TextStyle thStyle({double fontSize = 16, FontWeight fontWeight = FontWeight.w700, Color color = AppColors.khram, double height = 1.65}) =>
+    TextStyle(
+        fontSize: fontSize,
+        fontWeight: fontWeight.value > 700 ? FontWeight.w700 : fontWeight,
+        color: color,
+        height: height < 1.65 ? 1.65 : height,
+        fontFamily: ThaiFontPrefs.family,
+        fontFamilyFallback: AppTheme.fontFallback);
 
 const List<BoxShadow> kCutShadow = [BoxShadow(color: Color(0x1A5A3E28), blurRadius: 8, offset: Offset(0, 3), spreadRadius: -1)];
 
@@ -486,6 +494,7 @@ class _ControlBar extends StatelessWidget {
           ? Row(children: [
               playBtn,
               const SizedBox(width: 10),
+              const NoVoiceNote(),
               Expanded(child: slider),
               Text('${index + 1}/$total', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
               const SizedBox(width: 12),
@@ -494,6 +503,7 @@ class _ControlBar extends StatelessWidget {
               subs,
             ])
           : Column(mainAxisSize: MainAxisSize.min, children: [
+              const NoVoiceNote(),
               Row(children: [playBtn, const SizedBox(width: 6), Expanded(child: slider), Text('${index + 1}/$total', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep))]),
               SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [speed, const SizedBox(width: 8), subs])),
             ]),
@@ -620,5 +630,25 @@ class _SceneCard extends StatelessWidget {
         ]),
       );
     });
+  }
+}
+
+
+/// 이 기기에 크메르어 음성이 없을 때의 한 줄 안내 — 소리 없이 넘어가는 것을 고장으로 보지 않게(lo 와 같음).
+class NoVoiceNote extends StatelessWidget {
+  const NoVoiceNote({super.key});
+  @override
+  Widget build(BuildContext context) {
+    TtsService.instance.probe();
+    return ValueListenableBuilder<bool>(
+      valueListenable: TtsService.instance.voiceReady,
+      builder: (context, ok, _) => ok
+          ? const SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.only(bottom: 4, right: 8),
+              child: Text(tr('이 기기에는 크메르어 음성이 없어 소리가 나지 않아요. 글로 읽어 주세요.'),
+                  style: const TextStyle(fontSize: 11.5, color: AppColors.thongDeep)),
+            ),
+    );
   }
 }

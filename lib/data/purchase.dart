@@ -6,6 +6,8 @@ import 'dart:math' show max;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart' show ReplacementMode;
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'account.dart';
@@ -121,7 +123,32 @@ class Purchase {
     }
     status.value = 'pending';
     // 자동 갱신 구독도 이 호출로 산다(in_app_purchase 는 구독·비소모성을 같은 경로로 처리).
-    return InAppPurchase.instance.buyNonConsumable(purchaseParam: PurchaseParam(productDetails: d));
+    try {
+      final ok = await InAppPurchase.instance.buyNonConsumable(purchaseParam: _param(d));
+      if (!ok) status.value = 'error';
+      return ok;
+    } catch (_) {
+      status.value = 'error'; // 스토어 호출 예외 — 'pending' 에 멈추지 않게(외부 리뷰 12-13)
+      return false;
+    }
+  }
+
+  /// 안드로이드에서 다른 언어 구독으로 바꿀 때는 지금 구독을 넘겨 줘야 Play 가 「바꾸기」로 처리한다(안 넘기면 구독이 두 개).
+  static final Map<String, GooglePlayPurchaseDetails> _playSubs = {};
+  static PurchaseParam _param(ProductDetails d) {
+    final p = plan(d.id);
+    if (!kIsWeb && Platform.isAndroid && p != null && !p.lifetime && d is GooglePlayProductDetails) {
+      final now = DateTime.now().millisecondsSinceEpoch;
+      final old = _playSubs.entries
+          .where((e) => e.key != d.id && (plan(e.key)?.lifetime == false) && (owned.value[e.key] ?? 0) > now)
+          .map((e) => e.value)
+          .firstOrNull;
+      if (old != null) {
+        return GooglePlayPurchaseParam(
+            productDetails: d, changeSubscriptionParam: ChangeSubscriptionParam(oldPurchaseDetails: old, replacementMode: ReplacementMode.withTimeProration));
+      }
+    }
+    return PurchaseParam(productDetails: d);
   }
 
   /// 구매 복원(스토어 심사 요구). 결과는 [status] 로: 'restored' 또는 'nothing'.
@@ -129,7 +156,13 @@ class Purchase {
     _restoring = true;
     _restoredAny = false;
     status.value = 'pending';
-    await InAppPurchase.instance.restorePurchases();
+    try {
+      await InAppPurchase.instance.restorePurchases().timeout(const Duration(seconds: 20));
+    } catch (_) {
+      _restoring = false;
+      status.value = _restoredAny ? 'restored' : 'error'; // 예외·시간 초과 — 'pending' 에 멈추지 않게
+      return;
+    }
     // 복원할 것이 없으면 스트림에 아무것도 안 오는 플랫폼이 있다 — 잠시 뒤 결과를 정한다
     Future.delayed(const Duration(seconds: 4), () {
       if (_restoring) {
@@ -158,7 +191,14 @@ class Purchase {
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
           if (id != null) {
+            if (pd is GooglePlayPurchaseDetails) _playSubs[id] = pd;
             await _grant(id, pd);
+            final exp = owned.value[id] ?? 0;
+            if (pd.status == PurchaseStatus.restored && exp != 0 && exp <= DateTime.now().millisecondsSinceEpoch) {
+              // 기한 지난 구독은 「복원됨」으로 세지 않는다
+              if (ownStream && pd.pendingCompletePurchase) await InAppPurchase.instance.completePurchase(pd);
+              continue;
+            }
             _restoredAny = true;
             status.value = pd.status == PurchaseStatus.restored ? 'restored' : 'done';
             if (_restoring) _restoring = false;
@@ -172,7 +212,11 @@ class Purchase {
     final months = plan(id)?.months ?? (id.endsWith('_1m') ? 1 : id.endsWith('_3m') ? 3 : id.endsWith('_1y') ? 12 : 0);
     if (months == 0) return 0;
     final t = DateTime.fromMillisecondsSinceEpoch(int.tryParse(pd.transactionDate ?? '') ?? DateTime.now().millisecondsSinceEpoch);
-    return DateTime(t.year, t.month + months, t.day + 3, t.hour, t.minute).millisecondsSinceEpoch;
+    final byTxn = DateTime(t.year, t.month + months, t.day + 3, t.hour, t.minute).millisecondsSinceEpoch;
+    // 안드로이드 Play 는 갱신돼도 첫 결제 시각을 돌려준다 — 스토어가 돌려준 구독은 지금 살아 있는 것이므로 오늘부터 3일은 연다.
+    // 켤 때마다 조용히 복원(아래 configure)해 늘리고, 해지되면 스토어가 더 돌려주지 않아 3일 뒤 닫힌다. 최종 판단은 서버(계정 이용권).
+    if (!kIsWeb && Platform.isAndroid) return max(byTxn, DateTime.now().add(const Duration(days: 3)).millisecondsSinceEpoch);
+    return byTxn;
   }
 
   static Future<void> _grant(String id, PurchaseDetails pd) async {
@@ -184,7 +228,16 @@ class Purchase {
     await p.setString('iap_owned2', jsonEncode(owned.value));
     await p.setString(entKey, jsonEncode({for (final e in owned.value.entries) if (e.key.startsWith('lang_')) e.key: e.value}));
     final all = {for (final e in owned.value.entries) if (e.key.startsWith('all_')) e.key: e.value};
-    if (all.isNotEmpty) await (await SharedPreferences.getInstance()).setString(allKey, jsonEncode(all));
+    if (all.isNotEmpty) {
+      // 모든 언어 앱이 같이 쓰는 칸 — 다른 앱이 적은 값을 지우지 않게 합쳐서 쓴다(더 긴 기한·평생 우선)
+      final sp = await SharedPreferences.getInstance();
+      final merged = <String, int>{};
+      try {
+        (jsonDecode(sp.getString(allKey) ?? '{}') as Map).forEach((k, v) => merged['$k'] = (v as num).toInt());
+      } catch (_) {}
+      all.forEach((k, v) => merged[k] = (merged[k] == 0 || v == 0) ? 0 : max(merged[k] ?? 0, v));
+      await sp.setString(allKey, jsonEncode(merged));
+    }
     // 서버로 보낼 영수증 — 로그인 전이면 쌓아 두었다가 로그인 때 보낸다
     final rec = {
       'platform': Platform.isIOS ? 'ios' : 'android',
@@ -214,9 +267,9 @@ class Purchase {
             body: jsonEncode({...jsonDecode(s) as Map<String, dynamic>, 'client_id': Account.clientId})).timeout(const Duration(seconds: 15));
         if (r.statusCode == 200) {
           sent = true;
-        } else if (r.statusCode >= 500 || r.statusCode == 401) {
-          left.add(s); // 서버 준비 전·일시 오류 → 다시
-        } // 400(잘못된 영수증)은 버린다
+        } else if (r.statusCode != 400) {
+          left.add(s); // 401·403·404·409·429·5xx 등 → 남겨 두고 다시
+        } // 400(잘못된 영수증)만 버린다
       } catch (_) {
         left.add(s);
       }

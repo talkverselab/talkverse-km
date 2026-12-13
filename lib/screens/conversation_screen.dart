@@ -52,7 +52,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                     fontSize: 16,
                     fontWeight: FontWeight.w800)),
             SizedBox(height: 2),
-            Text('บทสนทนา',
+            Text('ការសន្ទនា',
                 style: TextStyle(
                     color: AppColors.khramLight,
                     fontSize: 10,
@@ -76,8 +76,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
       slivers: [
         SliverToBoxAdapter(child: _newDialogues()),
         SliverToBoxAdapter(child: _storyHub()),
-        SliverToBoxAdapter(child: _contentHub()),
-        SliverToBoxAdapter(child: _corpusHub()),
+        // 태국어 어말조사·옛 문장 플래시카드·실전 구어 문장 묶음은 km 자료가 없어 가린다(lo 와 같음, 외부 리뷰 12-13)
+        if (kKmGrammar) SliverToBoxAdapter(child: _contentHub()),
+        if (kKmExtras) SliverToBoxAdapter(child: _corpusHub()),
         const SliverToBoxAdapter(child: SizedBox(height: 80)),
       ],
     );

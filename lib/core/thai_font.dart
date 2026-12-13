@@ -1,3 +1,4 @@
+import 'khmer_scope.dart';
 import 'package:flutter/foundation.dart';
 import './prefs.dart';
 import 'embed_env.dart';
@@ -19,18 +20,20 @@ class ThaiFontPrefs {
 
   /// Grok 추천(2026-11-02, 느낌이 서로 크게 다르면서 많이 쓰이는 3종) + 기기 기본.
   static const options = <ThaiFont>[
+    ThaiFont('khmer', 'NotoSansKhmer', 'Noto Sans Khmer', '크메르 글자 기본 글꼴'), // km 기본(외부 리뷰 12-13) — 아래 셋은 태국 글자용
     ThaiFont('sarabun', 'Sarabun', '사라분', '고리 있는 표준형 — 교과서·공문서 느낌, 글자 모양 익히기 좋아요'),
     ThaiFont('kanit', 'Kanit', '깐잇', '고리 없는 현대형 — 간판·광고·SNS 느낌'),
     ThaiFont('baijamjuree', 'BaiJamjuree', '바이짬쭈리', '부드러운 손글씨 느낌 — 분위기 전환용'),
     ThaiFont('system', null, '기기 기본', '폰에 들어 있는 태국어 글꼴'),
   ];
 
-  static final ValueNotifier<String> id = ValueNotifier('sarabun'); // 기본 = 고리형(초보에게 유리, Grok 추천)
+  static final ValueNotifier<String> id = ValueNotifier('khmer'); // 기본 = 고리형(초보에게 유리, Grok 추천)
 
   static ThaiFont get current => options.firstWhere((o) => o.id == id.value, orElse: () => options.first);
   static String? get family => fontFamilyOf(current.family); // 통합 앱이면 packages/khmer_universe/ 접두
 
   static Future<void> load() async {
+    if (!kKmFont) return; // 글꼴 고르기가 꺼져 있으면 늘 크메르 글꼴(옛 판에 저장된 태국 글꼴 무시)
     final v = (await Prefs.getInstance()).getString(_k);
     if (v != null && options.any((o) => o.id == v)) id.value = v;
   }

@@ -1,10 +1,11 @@
 import '../widgets/achievement_section.dart';
+import '../services/achievements.dart';
+import '../services/dialogue_service.dart';
 import 'episode_screen.dart' show EpisodeCatalog;
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
 import '../core/theme.dart';
-import '../main.dart';
 import '../widgets/thai_decor.dart';
 import '../core/l10n.dart';
 
@@ -40,44 +41,31 @@ class _ProgressScreenState extends State<ProgressScreen> {
   }
 
   Future<void> _load() async {
-    final turns = await appDb.select(appDb.turns).get();
-    final progress = await appDb.select(appDb.userProgress).get();
-    final learnedIds =
-        progress.where((p) => p.learned).map((p) => p.turnId).toSet();
-
-    // 레벨별 통계
+    // 새 회화(R1~R3, 150편) 기준으로 센다 — 옛 이야기(L1~L3 turns 표)는 km 에 비어 있어 늘 0/0 이었다(외부 리뷰 12-13).
+    final svc = DialogueService.instance;
+    try {
+      await svc.ensureLoaded();
+    } catch (_) {}
     final levels = <_LevelStat>[];
+    var learnedTotal = 0, turnsTotal = 0, doneEps = 0;
     for (final lv in ['L1', 'L2', 'L3']) {
-      final lvTurns = turns.where((t) => t.level == lv).toList();
-      final learned = lvTurns.where((t) => learnedIds.contains(t.id)).length;
-      levels.add(_LevelStat(lv, learned, lvTurns.length));
+      final eps = svc.all.where((d) => DialogueService.levelLabel(d.region) == lv).toList();
+      final total = eps.fold<int>(0, (n, d) => n + d.turns.length);
+      final learned = eps.where((d) => svc.isDone(d.id)).fold<int>(0, (n, d) => n + d.turns.length);
+      doneEps += eps.where((d) => svc.isDone(d.id)).length;
+      learnedTotal += learned;
+      turnsTotal += total;
+      levels.add(_LevelStat(lv, learned, total));
     }
-
-    // 완료 에피소드 수 (레벨 무관, episodeId 기준 전부 학습되면 완료)
-    final byEp = <String, List<int>>{};
-    for (final t in turns) {
-      byEp.putIfAbsent('${t.level}/${t.episodeId}', () => []).add(t.id);
-    }
-    final doneEps = byEp.values
-        .where((ids) => ids.isNotEmpty && ids.every(learnedIds.contains))
-        .length;
-
-    // 활동 날짜 (lastReviewed 기준) → 연속 학습·주간
-    final activeDates = progress
-        .where((p) => p.lastReviewed != null)
-        .map((p) {
-          final d = p.lastReviewed!;
-          return DateTime(d.year, d.month, d.day);
-        })
-        .toSet();
+    // 공부한 날(회화를 끝낸 날 등, Achieve.touch) → 연속 학습·이번 주
+    final days = await Achieve.days();
+    final activeDates = {
+      for (final s in days)
+        if (DateTime.tryParse(s) != null) DateTime.parse(s)
+    };
     final today = DateTime.now();
     final todayDate = DateTime(today.year, today.month, today.day);
-    var streak = 0;
-    var cursor = todayDate;
-    while (activeDates.contains(cursor)) {
-      streak++;
-      cursor = cursor.subtract(const Duration(days: 1));
-    }
+    final streak = Achieve.streakOf(days, today);
     // 이번 주 (월요일 시작)
     final monday = todayDate.subtract(Duration(days: todayDate.weekday - 1));
     final week = List.generate(7, (i) {
@@ -87,8 +75,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
     if (!mounted) return;
     setState(() {
-      _turnsTotal = turns.length;
-      _learnedTotal = turns.where((t) => learnedIds.contains(t.id)).length;
+      _turnsTotal = turnsTotal;
+      _learnedTotal = learnedTotal;
       _doneEpisodes = doneEps;
       _streakDays = streak;
       _weekActive = week;
