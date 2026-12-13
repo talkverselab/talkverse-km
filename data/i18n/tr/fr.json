@@ -977,6 +977,8 @@
 "구독은 계정을 지워도 해지되지 않아요. App Store 나 Google Play 에서 따로 해지해 주세요.": "Supprimer le compte ne résilie pas les abonnements. Résiliez-les séparément dans l’App Store ou Google Play.",
 "이 기기에는 크메르어 음성이 없어 소리가 나지 않아요. 글로 읽어 주세요.": "Cet appareil n’a pas de voix khmère, il n’y a donc pas de son. Lisez plutôt le texte.",
 "구독 해지: 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소": "Résilier l'abonnement : Réglages → votre nom (identifiant Apple) → Abonnements → Talkverse → Annuler l'abonnement",
-"환불은 구입한 스토어(App Store · Google Play)의 정책에 따릅니다.": "Les remboursements suivent la politique de la boutique où vous avez acheté (App Store · Google Play)."
+"환불은 구입한 스토어(App Store · Google Play)의 정책에 따릅니다.": "Les remboursements suivent la politique de la boutique où vous avez acheté (App Store · Google Play).",
+"필수": "Indispensable",
+"토크버스 필수 회화": "Dialogues essentiels Talkverse"
 }
 }

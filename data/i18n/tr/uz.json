@@ -977,6 +977,8 @@
 "구독은 계정을 지워도 해지되지 않아요. App Store 나 Google Play 에서 따로 해지해 주세요.": "Hisobni o‘chirish obunani bekor qilmaydi. Iltimos, App Store yoki Google Play’da alohida bekor qiling.",
 "이 기기에는 크메르어 음성이 없어 소리가 나지 않아요. 글로 읽어 주세요.": "Bu qurilmada kxmer tili ovozi yo‘q, shuning uchun ovoz chiqmaydi. Iltimos, matnni o‘qing.",
 "구독 해지: 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소": "Obunani bekor qilish: Sozlamalar → Ismim (Apple ID) → Obunalar → Talkverse → Obunani bekor qilish",
-"환불은 구입한 스토어(App Store · Google Play)의 정책에 따릅니다.": "Pulni qaytarish siz xarid qilgan do‘kon (App Store · Google Play) siyosatiga muvofiq amalga oshiriladi."
+"환불은 구입한 스토어(App Store · Google Play)의 정책에 따릅니다.": "Pulni qaytarish siz xarid qilgan do‘kon (App Store · Google Play) siyosatiga muvofiq amalga oshiriladi.",
+"필수": "Muhim",
+"토크버스 필수 회화": "Talkverse majburiy suhbatlari"
 }
 }

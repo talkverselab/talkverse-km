@@ -91,6 +91,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        const EssentialRow(),
         TodayCut(level: svc.level),
         const SizedBox(height: 8),
         OutlinedButton.icon(

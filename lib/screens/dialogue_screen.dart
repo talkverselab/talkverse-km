@@ -78,6 +78,7 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
           : ListView(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottomInset(context)),
               children: [
+                const EssentialRow(),
                 TodayCut(level: level),
                 const SizedBox(height: 10),
                 for (final lv in DialogueService.levels)
@@ -95,6 +96,86 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
             ),
     );
   }
+}
+
+/// 「토크버스 필수 회화」 맨 위 줄 — 서버 원고의 `series` 가 있는 편만(편 id 를 코드에 박지 않는다, uk 12-14).
+/// 편이 없으면 아무것도 그리지 않는다. 서버 원고가 바뀌면(revision) 다시 그린다.
+class EssentialRow extends StatelessWidget {
+  const EssentialRow({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final svc = DialogueService.instance;
+    return ValueListenableBuilder<int>(
+      valueListenable: svc.revision,
+      builder: (context, _, _) {
+        final eps = svc.essential;
+        if (eps.isEmpty) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              const _EssentialBadge(),
+              const SizedBox(width: 8),
+              Expanded(child: Text(tr('토크버스 필수 회화'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: AppColors.khram))),
+              Text(trf('{0}편', [eps.length]), style: const TextStyle(fontSize: 12, color: AppColors.thongDeep)),
+            ]),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 96,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: eps.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, i) {
+                  final d = eps[i];
+                  final done = svc.isDone(d.id);
+                  return SizedBox(
+                    width: 168,
+                    child: Material(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () async {
+                          if (await Entitlement.gate(context, Entitlement.dialogueFree(d)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.kluayMai, width: 1.4)),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Row(children: [
+                              Text(d.emoji, style: const TextStyle(fontSize: 20)),
+                              const Spacer(),
+                              if (done) const Icon(Icons.check_circle, size: 16, color: AppColors.morakot) else const _EssentialBadge(small: true),
+                            ]),
+                            const Spacer(),
+                            Text(UiLang.content(d.title) ?? d.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khram, height: 1.3)),
+                          ]),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ]),
+        );
+      },
+    );
+  }
+}
+
+/// 「★ 필수」 뱃지.
+class _EssentialBadge extends StatelessWidget {
+  final bool small;
+  const _EssentialBadge({this.small = false});
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: EdgeInsets.symmetric(horizontal: small ? 6 : 8, vertical: small ? 2 : 3),
+        decoration: BoxDecoration(color: AppColors.kluayMai, borderRadius: BorderRadius.circular(10)),
+        child: Text('★ ${tr('필수')}', style: TextStyle(fontSize: small ? 10 : 11.5, fontWeight: FontWeight.w900, color: Colors.white)),
+      );
 }
 
 /// 「오늘의 컷」 — 마지막으로 열었던 편(없으면 현재 레벨 첫 편)의 장면 컷 + 읽기 시작.
