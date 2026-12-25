@@ -13,6 +13,10 @@ import '../services/tts_service.dart';
 import '../widgets/word_art_thumb.dart';
 import '../core/embed_env.dart';
 
+/// 12세 이상 등급에 맞지 않아 목록에서 빼는 낱말(문화 점검 12-25, 사용자 「상+중 고침」) — 카지노·살인자·시신·마약.
+/// 자료 파일과 순위·구간 끝은 그대로 두고 화면에서만 거른다(도구가 자료를 다시 만들어도 숨김이 남게).
+const kHiddenCliffWords = {'កាស៊ីណូ', 'ឃាតករ', 'សព', 'គ្រឿងញៀន'};
+
 /// 절벽 단어 — 회화 빈도 1~2,000위를 절벽구간(R1~R5)별 **20어 단원**으로, 단어는 **네모 타일**로 보여 준다(사용자 지시 2026-11-07, 모든 언어앱 공통).
 /// 위 버튼 「절벽구간 단어만 / 회화 단어 포함」 — 포함이면 회화 전 편에 나오지만 2,000위 밖인 단어가 「회화」 구간으로 뒤에 붙는다.
 /// 빈도표와 회화 단어 목록은 assets/data/wordsets/km_cliff_words.json 에 따로 두고 화면에서만 합친다(tools/vocab_pipeline/build_cliff_words.py).
@@ -48,7 +52,8 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
     WordEntry read(Map<String, dynamic> m, int rank, String region) =>
         WordEntry(rank: rank, word: m['w'] as String, reading: (m['rd'] as String?) ?? '', ko: (m['ko'] as String?) ?? '', region: region);
     final words = [
-      for (final m in (j['words'] as List).cast<Map<String, dynamic>>()) read(m, m['r'] as int, m['g'] as String),
+      for (final m in (j['words'] as List).cast<Map<String, dynamic>>())
+        if (!kHiddenCliffWords.contains(m['w'])) read(m, m['r'] as int, m['g'] as String),
     ];
     var n = 0;
     final conv = [
