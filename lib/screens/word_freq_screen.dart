@@ -2,6 +2,7 @@ import '../core/ui_lang.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart' hide Text;
+import 'package:flutter/widgets.dart' as raw show Text;
 import '../core/tr_text.dart';
 
 import '../core/l10n.dart';
@@ -21,6 +22,10 @@ const kHiddenCliffWords = {
   'អា', 'អញ', //
   'ម្ដង', 'ចាប់ផ្ដើម', 'ស្ដាប់', 'សម្ដេច', 'ម្ដាយ', 'ប្ដូរ', 'កណ្ដាល', 'សប្ដាហ៍', //
 };
+
+/// 낱말 뜻 — 뜻풀이 묶음에서만 찾는다. 묶음을 아직 못 받았으면 한국어 뜻 그대로.
+/// 화면 문구 표를 거치는 [Text] 로 그리지 않는다: 글자가 같은 화면 문구(금 → Fri)가 나온다(uk 12-26 WORDCHECK2 나).
+String cliffMeaning(String ko) => UiLang.isKo ? ko : (UiLang.content(ko) ?? ko);
 
 /// 절벽 단어 — 회화 빈도 1~2,000위를 절벽구간(R1~R5)별 **20어 단원**으로, 단어는 **네모 타일**로 보여 준다(사용자 지시 2026-11-07, 모든 언어앱 공통).
 /// 위 버튼 「절벽구간 단어만 / 회화 단어 포함」 — 포함이면 회화 전 편에 나오지만 2,000위 밖인 단어가 「회화」 구간으로 뒤에 붙는다.
@@ -282,7 +287,7 @@ class _WordTile extends StatelessWidget {
                   child: Text(w.word, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.khram)),
                 ),
                 if (w.ko.isNotEmpty)
-                  Text(UiLang.isKo ? w.ko : (UiLang.content(w.ko) ?? w.ko), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: AppColors.khramLight)),
+                  raw.Text(cliffMeaning(w.ko), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: AppColors.khramLight)),
               ],
             );
           },

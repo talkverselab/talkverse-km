@@ -248,7 +248,7 @@
 "노력하다": "sforzarsi",
 "틀리다": "sbagliato, errato",
 "~이 되다": "diventare",
-"원래, 처음, 나무": "origine, inizio, albero",
+"원래, 처음, 나무": "origine, inizio, tronco (classificatore per alberi)",
 "아마도": "forse, magari",
 "줄, 선": "linea, riga",
 "~할 만하다, ~할 법하다": "degno di, che merita di",
@@ -1437,5 +1437,6 @@
 "한 가지, 한편으로는": "un tipo, da un lato",
 "헛간, 극장, 공장(~장)": "capannone, sala, (nei composti) teatro, fabbrica",
 "~인 모양, ~인 듯": "probabile, sembrare",
-"비료": "concime"
+"비료": "concime",
+"원래, 처음, 밑동, ~그루(나무 세는 말)": "origine, inizio, tronco (classificatore per alberi)"
 }

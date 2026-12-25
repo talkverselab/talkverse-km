@@ -248,7 +248,7 @@
 "노력하다": "berusaha",
 "틀리다": "salah",
 "~이 되다": "menjadi",
-"원래, 처음, 나무": "asal, permulaan, pokok",
+"원래, 처음, 나무": "asal, permulaan, batang (penjodoh bilangan pokok)",
 "아마도": "mungkin",
 "줄, 선": "baris, garis",
 "~할 만하다, ~할 법하다": "patut, wajar",
@@ -1437,5 +1437,6 @@
 "한 가지, 한편으로는": "satu jenis, di satu pihak",
 "헛간, 극장, 공장(~장)": "bangsal, dewan, panggung, kilang",
 "~인 모양, ~인 듯": "nampaknya, seolah-olah",
-"비료": "baja"
+"비료": "baja",
+"원래, 처음, 밑동, ~그루(나무 세는 말)": "asal, permulaan, batang (penjodoh bilangan pokok)"
 }

@@ -248,7 +248,7 @@
 "노력하다": "harakat qilmoq",
 "틀리다": "noto'g'ri bo'lmoq",
 "~이 되다": "bo'lmoq (aylanmoq)",
-"원래, 처음, 나무": "asl, boshlanishi, daraxt",
+"원래, 처음, 나무": "asl, boshlanishi, tup (daraxt sanash so'zi)",
 "아마도": "ehtimol",
 "줄, 선": "chiziq, qator",
 "~할 만하다, ~할 법하다": "-arli, -ishga arziydi",
@@ -1437,5 +1437,6 @@
 "한 가지, 한편으로는": "bir xil, bir tomondan",
 "헛간, 극장, 공장(~장)": "bostirma, zal, (qo'shma so'zda) teatr, zavod",
 "~인 모양, ~인 듯": "ko'rinadi, chamasi",
-"비료": "o'g'it"
+"비료": "o'g'it",
+"원래, 처음, 밑동, ~그루(나무 세는 말)": "asl, boshlanishi, tup (daraxt sanash so'zi)"
 }
