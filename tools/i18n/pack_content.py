@@ -5,7 +5,7 @@
   python3 tools/i18n/pack_content.py --upload   # 서버 script/km/i18n_content/<코드>.json 에 올린다
 
 원고 = data/i18n/content_tr/<코드>/*.json {한국어: 번역}. 앱(lib/core/ui_lang.dart)은 고른 언어의 묶음만 받아
-화면 문구 묶음 뒤에 얹는다. 그래서 화면 문구와 같은 키는 뺀다(화면 문구가 이긴다).
+화면 문구 묶음 뒤에 얹는다. 그래서 화면 문구와 같은 키는 뺀다(화면 문구가 이긴다). 절벽 낱말 뜻(cliff.json)만은 같아도 싣는다.
 `{name}` 이 든 문장은 앱이 이름을 넣은 뒤에 그리므로 틀(t)로 보낸다.
 """
 import json
@@ -35,7 +35,7 @@ def main():
         for p in sorted(d.glob('*.json')):
             if p.name in SKIP: continue
             for ko, tr in json.loads(p.read_text(encoding='utf-8')).items():
-                if ko in ui: continue
+                if ko in ui and p.name != 'cliff.json': continue  # 낱말 뜻은 화면 문구와 글자가 같아도 싣는다(금=gold ↔ 금요일 Fri). 절벽 단어 화면은 이 묶음을 먼저 보고, 화면 문구는 제 표를 먼저 본다
                 if not tr: empty += 1; continue
                 if HAN.search(PH.sub('', tr)): han += 1; continue
                 if sorted(map(ph_key, PH.findall(ko))) != sorted(map(ph_key, PH.findall(tr))): ph += 1; continue

@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:khmer_universe/core/l10n.dart';
+import 'package:khmer_universe/core/ui_lang.dart';
 import 'package:khmer_universe/screens/word_freq_screen.dart';
 
 void main() {
@@ -18,5 +20,12 @@ void main() {
         if (!kHiddenCliffWords.contains(w) && !seen.add(w.replaceAll('\u17D2\u178A', '\u17D2\u178F'))) w,
     ];
     expect(dup, isEmpty);
+  });
+  test('낱말 뜻 「금」은 gold, 화면 글자 「금」은 Fri 그대로', () {
+    UiLang.debugSet('en', {'금': 'Fri'}, content: json.encode({'s': {'금': 'gold'}, 't': []}));
+    expect(UiLang.content('금'), 'gold');
+    expect(tr('금'), 'Fri');
+    expect(showText('금'), 'Fri');
+    UiLang.debugSet('ko', {});
   });
 }

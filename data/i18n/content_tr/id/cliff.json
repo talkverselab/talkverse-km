@@ -250,7 +250,7 @@
 "~이 되다": "menjadi",
 "원래, 처음, 나무": "asal, awal, pohon",
 "아마도": "mungkin",
-"줄, 선": "tali, garis",
+"줄, 선": "garis, baris",
 "~할 만하다, ~할 법하다": "patut, layak",
 "고마워, 고맙습니다": "terima kasih",
 "시작하다": "mulai",
@@ -1411,5 +1411,7 @@
 "~로 말하자면, 한편(문어)": "adapun, sedangkan (sastra)",
 "주택 단지, 도시(옛말)": "perumahan; kota (kuno)",
 "각각의(보통 두 번 겹쳐 씀)": "masing-masing (biasanya diulang)",
-"이모, 고모(부모보다 어린 이)": "bibi (lebih muda dari orang tua)"
+"이모, 고모(부모보다 어린 이)": "bibi (lebih muda dari orang tua)",
+"끈, 줄, 전선": "tali, kabel",
+"~까지만(한도)": "hanya sampai (batas)"
 }
