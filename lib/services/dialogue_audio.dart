@@ -20,16 +20,20 @@ class DialogueAudio {
   Completer<void>? _wait;
   int _gen = 0;
 
-  /// 이 턴에 쓸 음성(없으면 null).
-  AudioLine? line(String episodeId, int turn) =>
-      ContentSync.instance.audioIndex[episodeId]?[turn]?[LearnerPrefs.isFemale ? 'f' : 'm'];
+  /// 이 턴에 쓸 음성(없으면 null). [scripts] 를 주면 녹음 글이 그 가운데 하나(지금 원고·여자판)와 맞을 때만 —
+  /// 서버 원고에서 대사를 고친 뒤 옛 녹음이 다른 말을 읽지 않게(es 방식, 2026-12-25).
+  AudioLine? line(String episodeId, int turn, {List<String>? scripts}) {
+    final l = ContentSync.instance.audioIndex[episodeId]?[turn]?[LearnerPrefs.isFemale ? 'f' : 'm'];
+    if (l == null || scripts == null) return l;
+    return scripts.any((s) => audioFitsScript(l.text, s)) ? l : null;
+  }
 
   /// 이름 자리가 있는 턴마다 음성이 있는가(있으면 이름을 묻지 않는다 — 음성판의 이름으로 보인다).
-  bool covers(Dialogue d) => d.turns.every((t) => !t.th.contains('{name}') || line(d.id, t.num) != null);
+  bool covers(Dialogue d) => d.turns.every((t) => !t.th.contains('{name}') || line(d.id, t.num, scripts: scriptsOf(t)) != null);
 
   /// 음성을 끝까지 재생한다. 음성이 없거나 재생에 실패하면 false(부르는 쪽이 TTS 로 넘긴다).
-  Future<bool> play(String episodeId, int turn, {double rate = 1.0}) async {
-    final l = line(episodeId, turn);
+  Future<bool> play(String episodeId, int turn, {double rate = 1.0, List<String>? scripts}) async {
+    final l = line(episodeId, turn, scripts: scripts);
     if (l == null) return false;
     final my = ++_gen;
     try {
@@ -76,8 +80,21 @@ String ttsTextOf(DialogueTurn t) =>
 
 /// 턴 하나 읽기: 생성 음성이 있으면 그것, 없으면 기기 음성. 끝날 때까지 기다린다.
 Future<void> speakTurn(Dialogue d, DialogueTurn t, {double rate = 1.0}) async {
-  if (await DialogueAudio.instance.play(d.id, t.num, rate: rate)) return;
+  if (await DialogueAudio.instance.play(d.id, t.num, rate: rate, scripts: scriptsOf(t))) return;
   final s = ttsTextOf(t);
   if (s.isEmpty) return;
   await TtsService.instance.speakAndWait(s, gender: LearnerPrefs.voiceGender(t.speaker), rate: rate * 0.45);
+}
+
+/// 녹음과 견줄 원고 줄 — 지금 대사와 여자판 대사.
+List<String> scriptsOf(DialogueTurn t) => [t.th, if (t.thF != null) t.thF!];
+
+/// 녹음 글이 원고 줄과 같은 말인가. 이름 자리({name} …)는 아무 글이나, 띄어쓰기·문장부호(។ ៖ ! ? …)·괄호 속 지문은 보지 않는다.
+bool audioFitsScript(String audio, String script) {
+  String norm(String s) => s
+      .toLowerCase()
+      .replaceAll(RegExp(r'[（(][^)）]*[)）]'), '')
+      .replaceAll(RegExp('[\\s\u200b\u200c\u200d។៕៖ៗ¿¡!?.,;:…"“”«»\\-—–~]'), '');
+  final parts = script.split(RegExp(r'\{[a-z_]+\}')).map((p) => RegExp.escape(norm(p)));
+  return RegExp('^${parts.join('.*?')}\$').hasMatch(norm(audio));
 }
