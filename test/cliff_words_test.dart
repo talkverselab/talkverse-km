@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:khmer_universe/core/l10n.dart';
 import 'package:khmer_universe/core/ui_lang.dart';
 import 'package:khmer_universe/screens/word_freq_screen.dart';
+import 'package:khmer_universe/widgets/lemma_chips.dart';
 
 void main() {
   final words = [
@@ -59,5 +60,12 @@ void main() {
     }
     expect(find.text(kos.first), findsWidgets); // 타일이 실제로 그려졌다
     expect(find.text('UI-PHRASE'), findsNothing);
+  });
+  test('칩의 짧은 뜻은 옮긴 뒤에 자른다', () {
+    UiLang.debugSet('en', {}, content: json.encode({'s': {'원래, 처음': 'origin, beginning'}, 't': []}));
+    addTearDown(() => UiLang.debugSet('ko', {}));
+    expect(shortGloss('원래, 처음'), 'origin');
+    UiLang.debugSet('ko', {});
+    expect(shortGloss('원래, 처음'), '원래');
   });
 }

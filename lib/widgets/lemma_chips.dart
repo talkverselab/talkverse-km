@@ -4,6 +4,7 @@ import '../core/tr_text.dart';
 import '../core/l10n.dart';
 import '../core/thai_font.dart';
 import '../core/theme.dart';
+import '../core/ui_lang.dart';
 import '../services/dialogue_service.dart';
 import '../services/vocab_service.dart';
 import 'vocab_sheet.dart';
@@ -52,6 +53,9 @@ class LemmaChips extends StatelessWidget {
   }
 }
 
+/// 칩의 짧은 뜻 — 먼저 통째로 옮기고 나서 첫 뜻만 자른다. 먼저 자르면 조각이 번역 열쇠와 달라 뜻이 사라진다(uk 12-26 WORDCHECK2 아).
+String shortGloss(String ko) => (UiLang.isKo ? ko : (UiLang.content(ko) ?? ko)).split(RegExp(r'[,;·/、，；၊]')).first.trim();
+
 class _Chip extends StatelessWidget {
   final String label;
   final String? gloss;
@@ -75,7 +79,7 @@ class _Chip extends StatelessWidget {
           Text(label, style: TextStyle(fontSize: compact ? 12 : 13.5, fontWeight: FontWeight.w800, color: on ? AppColors.khram : AppColors.thongDeep, fontFamily: ThaiFontPrefs.family, fontFamilyFallback: AppTheme.fontFallback)),
           if (gloss != null && gloss!.isNotEmpty) ...[
             const SizedBox(width: 5),
-            Text(gloss!.split(RegExp(r'[,;·/]')).first.trim(), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: compact ? 10 : 11, color: AppColors.khramLight)),
+            Text(shortGloss(gloss!), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: compact ? 10 : 11, color: AppColors.khramLight)),
           ],
         ]),
       ),
