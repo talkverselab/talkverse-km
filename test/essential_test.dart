@@ -8,8 +8,8 @@ import 'package:khmer_universe/services/dialogue_service.dart';
 void main() {
   final files = Directory('assets/data/dialogues/R1/essential').listSync().whereType<File>().toList();
 
-  test('필수 5편은 series 가 있어 essential 이다', () {
-    expect(files.length, 5);
+  test('필수 10편은 series 가 있어 essential 이다', () {
+    expect(files.length, 10);
     for (final f in files) {
       final d = Dialogue.fromJson(json.decode(f.readAsStringSync()) as Map<String, dynamic>);
       expect(d.series, '토크버스 필수 회화');

@@ -1,10 +1,15 @@
 {
 "files": {
-"dialogues/R1/essential/tv_01.json": "3ae964e7bbfd",
-"dialogues/R1/essential/tv_02.json": "020f162410eb",
-"dialogues/R1/essential/tv_03.json": "863e4e6a6f14",
-"dialogues/R1/essential/tv_04.json": "572da9d7ce9b",
-"dialogues/R1/essential/tv_05.json": "d9f1f8b3a787",
+"dialogues/R1/essential/tv_01.json": "e702766ec75f",
+"dialogues/R1/essential/tv_02.json": "a8c4a6530179",
+"dialogues/R1/essential/tv_03.json": "ccb249775760",
+"dialogues/R1/essential/tv_04.json": "1a04a91d672c",
+"dialogues/R1/essential/tv_05.json": "156dcd329b7d",
+"dialogues/R1/essential/tv_06.json": "9e08f830525c",
+"dialogues/R1/essential/tv_07.json": "3fbcf6bc2c86",
+"dialogues/R1/essential/tv_08.json": "8374dee6e0a4",
+"dialogues/R1/essential/tv_09.json": "8e6f86792cfe",
+"dialogues/R1/essential/tv_10.json": "b4cb6c08209f",
 "dialogues/R1/friends/l1_ch_01.json": "1fc6097f3025",
 "dialogues/R1/friends/l1_ch_02.json": "411862704f34",
 "dialogues/R1/friends/l1_ch_03.json": "67a780c34de9",
@@ -176,5 +181,5 @@
 "i18n/vi.json": "ad76ea02d57f",
 "i18n/zh-Hant.json": "9fdb4bb46ef7"
 },
-"rev": 37
+"rev": 38
 }

@@ -6,6 +6,7 @@ _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「�
 - 원고 = Fable 판 tv_01~10 `data/newdlg/TV/`(a9373da). 제미나이 검수는 M6 9226 창을 `~/talkverse/READY/gemini_turn.py` 로(프롬프트·답 읽기는 Opus 5.6 `claude -p --model claude-opus-5-6`), 번역도 Opus 5.6. 검수·번역 끝나면 서버 사본·rev 기록 뒤 01~05 교체 + 06~10 새로 올림(빌드 없음).
 - **빌드 뒤 tv_06 이름표 확인**: 새 화자 「아이(ក្មេង)」는 `assets/data/dialogues/speakers.json`(앱 묶음)에 넣었다 — 빌드 11 에서는 이름표가 크메르 글자 「ក្មេង」로 보인다(uk 판단으로 빌드 기다리지 않고 올림). 다음 일괄 빌드 뒤 한국어 「아이」로 나오는지 볼 것.
 - vi 화면 문구 2개(필수 뱃지) Opus 5.6 번역 → rev 37(48978fb).
+- **12-25 올림 끝 — rev 38**: 제미나이 검수(답 `data/newdlg/TV/gemini_review_20261225_a/b.txt`, 반영 29줄) + 19개 언어 번역(Opus 5.6, `content_tr/<코드>/essential.json`, 뜻풀이 묶음 다시 올림) 뒤 tv_01~05 Fable 판으로 교체, tv_06~10 새로. 되돌릴 사본 = `data/newdlg/TV/server_backup_rev37/`(올리기 전 서버 tv_01~05·index rev 37). 편 파일의 검수 표시는 공개 원고 AI 이름 검사에 걸려 빼고 여기에만 적음.
 
 ## ★ 12-14 토크버스 필수 회화 (uk 전달, 사용자 지시 — `~/talkverse/READY/TV_ESSENTIAL_ROLLOUT_20261214.md`)
 - **앱 코드(65a0dab, 빌드는 아직 — pubspec 0.1.0+12 로 올려 둠)**: 사용자 지시(NOTICES 12-14 12:20)로 빌드는 사용자가 말할 때 일괄로 — 잠금 기다리던 빌드는 풀었다. 화면 컷(`integration_test/essential_shot_test.dart`)도 그때. 편 파일·서버 원고의 `series` 가 있으면 `Dialogue.essential` → 회화 홈·회화 탭 맨 위 줄 `EssentialRow`(「★ 필수」 뱃지·「토크버스 필수 회화」). 편 id 를 코드에 박지 않음 — 서버 원고에서 series 를 빼면 내려가고 레벨 목록으로 돌아간다(test/essential_test.dart). 레벨 수·주제 목록·오늘의 컷에서는 필수 편을 뺀다. 뱃지 두 문구는 vi 번역 그대로(vi 묶음에 vi 화면 언어는 없어 km 의 vi 칸만 비어 있음 — 번역 정지 중).
