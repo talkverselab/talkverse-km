@@ -93,6 +93,16 @@ class UiLang {
     notifier.value = code;
   }
 
+  /// 서버 원고를 새로 받은 뒤 화면 문구 묶음만 다시 읽고, 떠 있는 탭 화면을 다시 그린다.
+  static Future<void> reloadBundle() async {
+    final want = code;
+    if (want == 'ko') return;
+    final s = parse(await ScriptSync.instance.load('i18n/$want.json'));
+    if (want != code) return; // 읽는 사이 언어가 바뀜
+    _s = s;
+    contentRev.value++;
+  }
+
   static Future<void> _load() async {
     _s = const {};
     if (code == 'ko') return;

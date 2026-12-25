@@ -38,6 +38,17 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
     DialogueService.instance.ensureLoaded().then((_) {
       if (mounted) setState(() => _loading = false);
     });
+    DialogueService.instance.revision.addListener(_onScript); // 서버 원고가 뒤늦게 와도 목록을 새로 그린다
+  }
+
+  void _onScript() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    DialogueService.instance.revision.removeListener(_onScript);
+    super.dispose();
   }
 
   @override
