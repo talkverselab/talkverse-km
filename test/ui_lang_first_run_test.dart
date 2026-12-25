@@ -23,7 +23,7 @@ void main() {
     expect(UiLang.guess(), 'en'); // 시험 기기 = en_US
     expect(UiLang.code, 'en');
     expect(UiLang.chosen, isFalse);
-    for (final s in ['크메르어유니버스', '그림 준비 중', '처음 한 번만 그림을 내려받습니다. 다음부터는 바로 열립니다.', '그림 {0}장 · 약 {1}MB', '지금 받기', '나중에']) {
+    for (final s in ['크메르어유니버스', '그림·음성 내려받기', '회화 음성과 그림을 기기에 받아 두면 기다리지 않고 바로 듣고 볼 수 있어요.', '파일 {0}개 · 약 {1}MB', '와이파이에서 받기를 권해요. 「나중에」를 고르면 받지 않고, 설정에서 언제든 받을 수 있어요.', '지금 받기', '나중에']) {
       expect(UiLang.lookup(s) ?? s, isNot(matches(RegExp('[가-힣]'))), reason: s);
     }
   });

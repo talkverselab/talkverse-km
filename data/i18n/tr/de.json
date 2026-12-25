@@ -501,6 +501,17 @@
 "토크버스 필수 회화": "Talkverse-Pflichtdialoge",
 "꺼짐 · 크메르 글자만 보기": "Aus · Nur Khmer-Schrift anzeigen",
 "예: 프놈펜 호텔에 늦게 도착해서 체크인": "z. B. Späte Ankunft im Hotel in Phnom Penh und Check-in",
-"한글 독음 (탭: 독음 숨기기)": "Aussprache in Hangul (Tippen: ausblenden)"
+"한글 독음 (탭: 독음 숨기기)": "Aussprache in Hangul (Tippen: ausblenden)",
+"그림·음성 내려받기": "Bilder und Audio herunterladen",
+"그림·음성을 내려받는 중": "Bilder und Audio werden heruntergeladen",
+"그만 받고 앱 열기": "Download stoppen und App öffnen",
+"그만 받기": "Download stoppen",
+"다시 받기": "Erneut herunterladen",
+"모두 받았어요.": "Alles ist heruntergeladen.",
+"앱 열기": "App öffnen",
+"와이파이에서 받기를 권해요. 「나중에」를 고르면 받지 않고, 설정에서 언제든 받을 수 있어요.": "Wir empfehlen den Download über WLAN. Mit „Später“ wird nichts heruntergeladen; du kannst es jederzeit in den Einstellungen nachholen.",
+"파일 {0}개 · 약 {1}MB": "Dateien: {0} · ca. {1} MB",
+"파일 {0}개를 받지 못했어요.": "Nicht heruntergeladene Dateien: {0}",
+"회화 음성과 그림을 기기에 받아 두면 기다리지 않고 바로 듣고 볼 수 있어요.": "Speichere die Dialog-Audios und Bilder auf deinem Gerät, dann kannst du sie sofort und ohne Wartezeit anhören und ansehen."
 }
 }

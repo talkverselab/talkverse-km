@@ -18,6 +18,8 @@ import '../services/dev_notes.dart';
 import '../services/ko_reading.dart';
 import '../services/learner_prefs.dart';
 import 'dev_notes_screen.dart';
+import '../services/content_sync.dart';
+import 'sync_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -47,6 +49,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _loadVersion() async {
     await UpdateService.instance.loadCurrent();
     if (mounted) setState(() {});
+  }
+
+  static String _downloadText(SyncProgress p) {
+    if (p.phase == 'done') return tr('모두 받았어요.');
+    if (p.running && p.total > 0) return '${p.done} / ${p.total}';
+    final (n, mb) = ContentSync.instance.estimate;
+    return n > 0 ? trf('파일 {0}개 · 약 {1}MB', [n, mb]) : tr('탭해서 확인');
   }
 
   @override
@@ -98,7 +107,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 letterSpacing: 2,
               )),
           const SizedBox(height: 8),
-          _SettingsGroup(items: [
+          // 켤 때 「나중에」를 골랐거나 받다 멈춘 그림·음성은 여기서 이어 받는다(uk 12-25)
+          ValueListenableBuilder<SyncProgress>(valueListenable: ContentSync.instance.progress, builder: (context, p, _) => _SettingsGroup(items: [
             // 통합 앱(Talkverse)에서만: 다른 언어 앱으로(2026-11-09)
             if (switchLanguage != null)
               _SettingItem(icon: Icons.swap_horiz, title: tr('다른 언어 배우기'), subtitle: tr('Talkverse 의 다른 언어로 이동'), onTap: switchLanguage!),
@@ -133,7 +143,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 title: tr('언어 / Language'),
                 subtitle: UiLang.nameOf(UiLang.code),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const UiLangSelectScreen()))),
-          ]),
+            _SettingItem(
+                icon: Icons.download_outlined,
+                title: tr('그림·음성 내려받기'),
+                subtitle: _downloadText(p),
+                onTap: () => Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(builder: (_) => const SyncScreen()))),
+          ])),
           const SizedBox(height: 16),
           Text(tr('정보'),
               style: TextStyle(

@@ -501,6 +501,17 @@
 "토크버스 필수 회화": "Hội thoại thiết yếu Talkverse",
 "꺼짐 · 크메르 글자만 보기": "Tắt · Chỉ hiện chữ Khmer",
 "예: 프놈펜 호텔에 늦게 도착해서 체크인": "VD: Đến khách sạn ở Phnom Penh muộn và nhận phòng",
-"한글 독음 (탭: 독음 숨기기)": "Phiên âm bằng Hangul (chạm để ẩn)"
+"한글 독음 (탭: 독음 숨기기)": "Phiên âm bằng Hangul (chạm để ẩn)",
+"그림·음성 내려받기": "Tải hình ảnh và âm thanh",
+"그림·음성을 내려받는 중": "Đang tải hình ảnh và âm thanh",
+"그만 받고 앱 열기": "Dừng tải và mở ứng dụng",
+"그만 받기": "Dừng tải",
+"다시 받기": "Tải lại",
+"모두 받았어요.": "Đã tải xong tất cả.",
+"앱 열기": "Mở ứng dụng",
+"와이파이에서 받기를 권해요. 「나중에」를 고르면 받지 않고, 설정에서 언제든 받을 수 있어요.": "Nên tải qua Wi-Fi. Nếu chọn “Để sau”, ứng dụng sẽ không tải, và bạn có thể tải bất cứ lúc nào trong Cài đặt.",
+"파일 {0}개 · 약 {1}MB": "{0} tệp · khoảng {1}MB",
+"파일 {0}개를 받지 못했어요.": "Không tải được {0} tệp.",
+"회화 음성과 그림을 기기에 받아 두면 기다리지 않고 바로 듣고 볼 수 있어요.": "Lưu sẵn âm thanh hội thoại và hình ảnh vào máy để nghe và xem ngay, không phải chờ."
 }
 }

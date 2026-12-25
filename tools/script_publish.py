@@ -49,6 +49,21 @@ def current():
     return out
 
 
+def merge_ui(old, rel):
+    """화면 문구 묶음은 서버 것에 더하기만 한다 — 옛 빌드에만 있는 문구를 서버에서 빼지 않고, 새 문구는 바로 올린다(uk 12-25 22:40).
+    더할 것이 없으면 서버 판 그대로(해시도 그대로). 돌려주는 값 = (해시, 올릴 내용 또는 None)."""
+    r = subprocess.run(['curl', '-sf', '--compressed', '-A', 'talkverse-km/0.1', f'https://auth.talkverse.uk/art/{PREFIX}/{rel}?v={old}'], capture_output=True)
+    if r.returncode != 0 or hashlib.sha1(r.stdout).hexdigest()[:12] != old:
+        sys.exit(f'서버의 {rel} 를 읽지 못했거나 기준표와 다름 — 확인한 뒤 다시')
+    have, mine = json.loads(r.stdout)['s'], json.loads((DATA / rel).read_text(encoding='utf-8'))['s']
+    if all(have.get(k) == v for k, v in mine.items()):
+        return old, None
+    b = (json.dumps({'s': {**have, **mine}}, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8')
+    if AI_NAME.search(b.decode('utf-8')):
+        sys.exit(f'작업 기록 남음 — {rel}')
+    return hashlib.sha1(b).hexdigest()[:12], b
+
+
 def put(rel, src):
     r = subprocess.run(['npx', '-y', 'wrangler@4', 'r2', 'object', 'put', f'{BUCKET}/{PREFIX}/{rel}', '--file', str(src),
                         '--content-type', 'application/json; charset=utf-8', '--remote'], cwd=ROOT, capture_output=True, text=True)
@@ -94,6 +109,12 @@ def main():
         now[p] = old[p]  # 올리지 않고 서버 판(목록 해시)을 그대로
     if held:
         print(f'  녹음 기다림 — 안 올림 {len(held)}편 (tools/script_hold.txt)')
+    merged = {}
+    for p in now:
+        if p.startswith('i18n/') and p in old and p not in held and old[p] != now[p]:
+            now[p], body = merge_ui(old[p], p)
+            if body:
+                merged[p] = body
     chg = sorted(p for p in now if p in old and old[p] != now[p])
     add = sorted(p for p in now if p not in old)
     rem = sorted(p for p in old if p not in now)
@@ -106,7 +127,13 @@ def main():
     if subprocess.run([sys.executable, str(ROOT / 'tools/turn_lock.py')], cwd=ROOT).returncode != 0:
         sys.exit('턴 번호 잠금 경고 — 번호를 다시 매기지 말고 고친 뒤 다시')
     for p in chg + add:
-        put(p, DATA / p)
+        if p in merged:
+            with tempfile.NamedTemporaryFile('wb', suffix='.json', delete=False) as f:
+                f.write(merged[p])
+            put(p, f.name)
+            Path(f.name).unlink()
+        else:
+            put(p, DATA / p)
         print(f'  올림 {p}')
     rev = base['rev'] + 1
     put_index(rev, now)  # 파일을 다 올린 뒤에 목록 — 앱이 없는 파일을 찾지 않게
