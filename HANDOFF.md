@@ -2,6 +2,14 @@
 
 _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「타갈로그어 캄보디아어 세션 추가 … 저장소 새로 만들기 깃새로 만들기」). 12-08 사용자 결정: 소수언어 수준 · 라오어앱 복제 · 첫 빌드를 Zealot 과 TestFlight 에 올림._
 
+## ⏸ 12-25 멈춤(world 계정 이전, 사용자 지시) — 12-25 17시 재개함
+- 작업 자료 보관: `~/logs/rc/km_resume_20261225/cfix/`(스크래치패드 사본 — e_*.json 고친 대사, summary.json, tr_a.json·tr_b.json 번역할 문장, trj_a_0·1.json 번역 끝난 2묶음, tr_run.sh). 스크립트 안 경로는 옛 스크래치패드라 W= 를 이 폴더로 바꿔 쓸 것.
+- 끝남·푸시됨: 녹음 대조·view()·구독·태국어 정리·첫 실행 순서·절벽 뜻·회화 76편 고침(ebe34f9)·올림 도구 hold(tools/script_hold.txt)·화면 열람 목록(39c2453). 재녹음 목록 `~/talkverse/READY/rerecord/km.tsv`(26편 54줄), 그림 점검 `READY/culture/km.md` 맨 아래.
+- **재개 1) 빌드 12**(uk 전달 사용자 「빌드도 바로 하라고 해」): 줄에서 기다리다 멈춤 — 시작 전이었음. `~/talkverse/READY/build_turn.sh km <명령>` 백그라운드로 `flutter build apk --release --build-number=12` → zealot-upload 「크메르어유니버스」 → PC 백업 → BUILD_DONE.tsv → uk 에 번호·커밋·주소 한 줄.
+- **재개 2) 번역**: tr_a.json 243개 중 80개 끝(trj_a_0·1). tr_run.sh 로 나머지(a_2~6) + tr_b.json 64개(원문 바뀐 줄) → content_tr/<코드>/culture.json 에 넣고 pack_content --upload.
+- **재개 3) 서버**: 서버 rev 39 사본 남기고 `python3 tools/script_publish.py --publish`(hold 26편·i18n/ 는 자동 제외, 50편 올라감) → 읽어 확인 → script_rev.json 커밋 → uk 에 「… rev 40」.
+- 남은 것: 자주 쓰는 문장 49개 크메르어(Fable, 12-29 뒤), 아티팩트 옛 글.
+
 ## ★ 12-25 태국어 자료 정리(lo 8f9fd10·cbc724b·bd96313 와 같은 방식)
 - 태국어 자료(글자·성조·L0 문장·문법·시험·옛 스토리 L1~L3·단어장·바로 문장)와 그것만 쓰던 숨은 화면·서비스·시험·talkverse_pitch 를 앱에서 뺌. 묶음 assets 10.0MB → 2.7MB. 태국 글꼴 Kanit·BaiJamjuree 와 홈 태국 탑 그림(scene_home.jpg)도 뺌 — 넓은 화면 오른쪽 첫 칸은 「ខ្មែរ」 문양.
 - 남긴 것: 회화(R1~R3·필수), 커리큘럼, 절벽 단어, 이용권·계정, 화면 문구, 음성 재생, 서버 원고 받기. 글꼴은 NotoSansKhmer 하나로 고정(글꼴 고르기 뺌).
