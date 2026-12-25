@@ -2,6 +2,11 @@
 
 _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「타갈로그어 캄보디아어 세션 추가 … 저장소 새로 만들기 깃새로 만들기」). 12-08 사용자 결정: 소수언어 수준 · 라오어앱 복제 · 첫 빌드를 Zealot 과 TestFlight 에 올림._
 
+## ★ 12-25 필수 회화 10편 — 검수·번역 뒤 서버 올림 (uk 전달, 사용자 승인)
+- 원고 = Fable 판 tv_01~10 `data/newdlg/TV/`(a9373da). 제미나이 검수는 M6 9226 창을 `~/talkverse/READY/gemini_turn.py` 로(프롬프트·답 읽기는 Opus 5.6 `claude -p --model claude-opus-5-6`), 번역도 Opus 5.6. 검수·번역 끝나면 서버 사본·rev 기록 뒤 01~05 교체 + 06~10 새로 올림(빌드 없음).
+- **빌드 뒤 tv_06 이름표 확인**: 새 화자 「아이(ក្មេង)」는 `assets/data/dialogues/speakers.json`(앱 묶음)에 넣었다 — 빌드 11 에서는 이름표가 크메르 글자 「ក្មេង」로 보인다(uk 판단으로 빌드 기다리지 않고 올림). 다음 일괄 빌드 뒤 한국어 「아이」로 나오는지 볼 것.
+- vi 화면 문구 2개(필수 뱃지) Opus 5.6 번역 → rev 37(48978fb).
+
 ## ★ 12-14 토크버스 필수 회화 (uk 전달, 사용자 지시 — `~/talkverse/READY/TV_ESSENTIAL_ROLLOUT_20261214.md`)
 - **앱 코드(65a0dab, 빌드는 아직 — pubspec 0.1.0+12 로 올려 둠)**: 사용자 지시(NOTICES 12-14 12:20)로 빌드는 사용자가 말할 때 일괄로 — 잠금 기다리던 빌드는 풀었다. 화면 컷(`integration_test/essential_shot_test.dart`)도 그때. 편 파일·서버 원고의 `series` 가 있으면 `Dialogue.essential` → 회화 홈·회화 탭 맨 위 줄 `EssentialRow`(「★ 필수」 뱃지·「토크버스 필수 회화」). 편 id 를 코드에 박지 않음 — 서버 원고에서 series 를 빼면 내려가고 레벨 목록으로 돌아간다(test/essential_test.dart). 레벨 수·주제 목록·오늘의 컷에서는 필수 편을 뺀다. 뱃지 두 문구는 vi 번역 그대로(vi 묶음에 vi 화면 언어는 없어 km 의 vi 칸만 비어 있음 — 번역 정지 중).
 - **원고**: `assets/data/dialogues/R1/essential/tv_01~05.json`(사본 `data/newdlg/TV/`), 무료, 서버 원고 rev 36. **지금 것은 Opus 판** — 사용자 지시(NOTICES 12-14 11:00)로 원고는 Fable 하위 에이전트가 다시 쓴다. 12-14 Fable 호출은 한도(429)로 실패 → uk 답(12-14 12:00): **Opus 판은 서버에 그대로 두고, 12-19 13:00 Fable 이 풀리면 같은 에이전트를 이어 돌려 다시 쓴 뒤 서버 원고만 올림(빌드 없음).** 에이전트 출력 자리 `/private/tmp/…/scratchpad/tv_fable/`(재부팅이면 사라짐 — 새 Fable 에이전트로 같은 지시를 다시 주면 됨: 절차 1번·speakers.json 이름·ko/zh/vi 본보기·12세·금지 소재, Opus 판은 보여 주지 않음).
