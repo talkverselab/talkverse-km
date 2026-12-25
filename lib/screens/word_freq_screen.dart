@@ -260,7 +260,7 @@ class _WordTile extends StatelessWidget {
                     Text(w.region == 'C' ? tr('회화') : '#${w.rank}', style: TextStyle(fontSize: 9, color: color, fontWeight: FontWeight.w800)),
                     const SizedBox(width: 4),
                     Expanded(
-                      child: KoReadingText(w.reading, th: w.word, textAlign: TextAlign.right, style: const TextStyle(fontSize: 9, color: AppColors.khramLight)),
+                      child: KoReadingText(w.reading, textAlign: TextAlign.right, style: const TextStyle(fontSize: 9, color: AppColors.khramLight)),
                     ),
                   ],
                 ),

@@ -314,7 +314,7 @@ class _Script extends StatelessWidget {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         LemmaText(turn: t, text: LearnerPrefs.fill(t.th), style: thStyle(fontSize: on ? 17 : 15.5)),
-                        if (showRd && t.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), th: t.th, style: const TextStyle(fontSize: 11.5, color: AppColors.thongDeep)),
+                        if (showRd && t.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), style: const TextStyle(fontSize: 11.5, color: AppColors.thongDeep)),
                         if (showKo) Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 12.5, color: AppColors.khramLight, height: 1.35)),
                         if (on && t.note.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text('💡 ${UiLang.content(t.note) ?? t.note}', style: const TextStyle(fontSize: 11, color: AppColors.kluayMaiDeep, height: 1.35))),
                       ]),
@@ -404,7 +404,7 @@ class _Caption extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               LemmaText(turn: turn, text: LearnerPrefs.fill(turn.th), style: thStyle(fontSize: wide ? 21 : 18)),
-              if (showRd && turn.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(turn.rd, ko: true), th: turn.th, style: const TextStyle(fontSize: 12.5, color: AppColors.thongDeep)),
+              if (showRd && turn.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(turn.rd, ko: true), style: const TextStyle(fontSize: 12.5, color: AppColors.thongDeep)),
               if (showKo) Padding(padding: const EdgeInsets.only(top: 2), child: Text(LearnerPrefs.fill(turn.ko, ko: true), style: const TextStyle(fontSize: 13.5, color: AppColors.khramLight, height: 1.35))),
               if (turn.lemmas.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: LemmaChips(turn: turn, compact: !wide)),
             ]),

@@ -7,10 +7,6 @@ import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../core/embed_env.dart';
 
-/// 절벽 기준(2026-11-07, 모든 언어앱 공통): 누적 55/60/70/80% 첫 순위 → R1~R4 끝, 80% 밖 R5, R5 는 2,000위에서 끊는다.
-/// 숫자는 태국 드라마 50편 대사(26만 토큰)에서 산출(docs/CONTENT_STATUS.md). 경계는 여기 한 곳에만 둔다.
-/// 2026-12-03 사용자 「새 경계로 바꿈」: 12-02 확정 방식(L0 = 누적 60%, L1 = 남은 것의 55%, L2·L3 = 그 뒤 남은 것의 30%·60%, L4 = 70%)의 끝 순위.
-/// 순위는 회화와 같은 낱말 쪼개기로 다시 센 것(tools/cliff_analysis.py → build_cliff_words.py). L4 밖은 학습 범위 밖.
 // 크메르어(2026-12-08): 공개 말뭉치(구어 자막·강연 + 웹)에서 구어를 더 친 순위(balanced). 토막·이름을 뺀 뒤 다시 매긴 끝 순위 — tools/cliff/to_app.py 가 찍는 값.
 const int kWordCap = 1445;
 const List<int> kWordCliffs = [156, 223, 450, 933];
@@ -18,10 +14,10 @@ const List<double> kWordCliffPct = [55.05, 60.05, 70.0, 80.01];
 const double kWordCapPct = 85.49;
 
 /// 화면 이름(사용자 2026-12-01): R1~R5 → L0·L0·L1·L2·L3(사용자 2026-12-03 「L0~L4 로 합침」 — L0A·L0B 구분을 없앰, 구간 끝값은 그대로). 내부 키는 R1~R5 그대로(저장된 학습 기록).
-const List<String> kCliffNames = ['L0', 'L1', 'L2', 'L3', 'L4']; // 12-03 새 경계부터 R1~R5 = L0~L4
+const List<String> kCliffNames = ['L0', 'L1', 'L2', 'L3', 'L4']; 
 
-/// 단어 → 절벽구간(R1~R5) 조회. 데이터 = assets/data/wordsets/th_cliff_words.json(`tools/vocab_pipeline/build_cliff_words.py`).
-/// 2,000위 밖이면서 회화·단어장에 있는 단어는 'C'(회화) 로 본다. 절벽 단어·루트 단어·단어장이 같은 구간 표시를 쓴다.
+/// 단어 → 절벽구간(R1~R5) 조회. 데이터 = assets/data/wordsets/km_cliff_words.json(`tools/cliff/to_app.py`).
+/// 순위 밖이면서 회화에 있는 단어는 'C'(회화) 로 본다.
 class CliffService {
   CliffService._();
   static final CliffService instance = CliffService._();
