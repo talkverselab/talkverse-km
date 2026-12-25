@@ -13,14 +13,8 @@
 "아니에요! 「쁘람바이」는 숫자 하나예요. 오 다음에 삼이 아니에요.": "Bukan! 'Prambei' itu satu angka saja. Bukan lima, kemudian tiga.",
 "크메르어 6~9는 5에 1~4를 붙여요: ប្រាំមួយ(5+1)=6, ប្រាំពីរ(5+2)=7, ប្រាំបី(5+3)=8, ប្រាំបួន(5+4)=9": "Dalam bahasa Khmer, 6–9 ialah 5 ditambah 1–4: ប្រាំមួយ(5+1)=6, ប្រាំពីរ(5+2)=7, ប្រាំបី(5+3)=8, ប្រាំបួន(5+4)=9",
 "아! 팔, 육, 칠. 세 자리군요.": "Oh! Lapan, enam, tujuh. Tiga digit saja rupanya.",
-"맞아요. 이어서, 구, 구, 구.": "Betul. Sambung lagi: sembilan, sembilan, sembilan.",
-"ប្រាំបួន 9 = 5+4": "ប្រាំបួន 9 = 5+4",
-"구, 구, 구. 제가 한 번 더 읽어 볼게요.": "Sembilan, sembilan, sembilan. Saya baca sekali lagi, ya.",
 "읽어 봐요.": "Bacalah.",
-"공, 일, 이, 팔, 육, 칠, 구, 구, 구.": "Kosong, satu, dua, lapan, enam, tujuh, sembilan, sembilan, sembilan.",
 "번호는 한 자리씩 끊어 읽어요": "Nombor telefon dibaca satu digit demi satu digit",
-"전부 맞아요! 아홉 자리. 정말 잘하네요!": "Semua betul! Sembilan digit. Pandainya!",
-"ពូកែ = 잘하다 · ទាំងអស់ = 전부": "ពូកែ = pandai · ទាំងអស់ = semua",
 "고마워요! 오늘 저녁에 전화할게요.": "Terima kasih! Petang nanti saya telefon, ya.",
 "តេ = 전화하다(입말)": "តេ = menelefon (bahasa percakapan)",
 "아, 저 전화는 절대 안 받아요. 텔레그램으로 메시지 보내요. 이 코드 찍으면 돼요.": "Oh, saya tak pernah jawab telefon. Hantar mesej di Telegram saja. Imbas kod ni.",
@@ -287,5 +281,12 @@
 "ជាមួយខ្ញុំ = 나와 함께 · ម្តងទៀត = 한 번 더": "ជាមួយខ្ញុំ = dengan saya · ម្តងទៀត = sekali lagi",
 "…안 돼요. 내일은 제가 살게요. 그래야 돼요.": "...Tak boleh. Esok giliran saya pula belanja, baru boleh.",
 "오늘 배운 អត់បានទេ 로 거절하는 척 · វិញ = (이번에는) 반대로, 바꿔서 · …ទើបបាន = …해야만 된다 · ប៉ាវ = 한턱내다": "Pura-pura menolak dengan អត់បានទេ yang dipelajari hari ini · វិញ = pula, sebaliknya · …ទើបបាន = … baru boleh · ប៉ាវ = belanja orang",
-"아이": "Budak"
+"아이": "Budak",
+"ប្រាំបួន 9 = 5+4 · ម៉ាស៊ីនក្រឡុក = 믹서 · ឮខ្លាំងពេក = 소리가 너무 크다": "ប្រាំបួន 9 = 5+4 · ម៉ាស៊ីនក្រឡុក = pengisar · ឮខ្លាំងពេក = bunyinya terlalu kuat",
+"ពូកែ = 잘하다 · ទាំងអស់ = 전부 · នៅសល់…ទៀត = 아직 … 남았다 · ផ្ញើតាមសារ = 메시지로 보내다": "ពូកែ = pandai · ទាំងអស់ = semua · នៅសល់…ទៀត = masih ada … lagi · ផ្ញើតាមសារ = hantar melalui mesej",
+"ស្តាប់អត់ឮ = (들으려 해도) 안 들리다 · ម្ដងទៀត = 한 번 더": "ស្តាប់អត់ឮ = tidak dengar (walaupun cuba mendengar) · ម្ដងទៀត = sekali lagi",
+"공, 일, 이, 팔, 육, 칠, 구.": "Kosong, satu, dua, lapan, enam, tujuh, sembilan.",
+"구. 뒤 숫자는 안 들렸어요. 제가 한 번 더 읽어 볼게요.": "Sembilan. Nombor selepas itu saya tak dengar. Saya baca sekali lagi, ya.",
+"맞아요. 이어서, 구... 아이고, 믹서 소리가 너무 커요!": "Betul. Sambung lagi: sembilan... Alamak, bunyi pengisar kuat sangat!",
+"전부 맞아요! 정말 잘하네요! 남은 두 자리는 제가 메시지로 보낼게요.": "Semua betul! Pandainya! Dua digit lagi saya hantar melalui mesej, ya."
 }

@@ -13,14 +13,8 @@
 "아니에요! 「쁘람바이」는 숫자 하나예요. 오 다음에 삼이 아니에요.": "Hindi! Iisang numero lang ang «prambei». Hindi iyon lima tapos tatlo.",
 "크메르어 6~9는 5에 1~4를 붙여요: ប្រាំមួយ(5+1)=6, ប្រាំពីរ(5+2)=7, ប្រាំបី(5+3)=8, ប្រាំបួន(5+4)=9": "Sa Khmer, ang 6–9 ay 5 na dinudugtungan ng 1–4: ប្រាំមួយ(5+1)=6, ប្រាំពីរ(5+2)=7, ប្រាំបី(5+3)=8, ប្រាំបួន(5+4)=9",
 "아! 팔, 육, 칠. 세 자리군요.": "Ah! Walo, anim, pito. Tatlong digit lang pala.",
-"맞아요. 이어서, 구, 구, 구.": "Tama. Ituloy natin: siyam, siyam, siyam.",
-"ប្រាំបួន 9 = 5+4": "ប្រាំបួន 9 = 5+4",
-"구, 구, 구. 제가 한 번 더 읽어 볼게요.": "Siyam, siyam, siyam. Babasahin ko ulit, ha.",
 "읽어 봐요.": "Sige, basahin mo.",
-"공, 일, 이, 팔, 육, 칠, 구, 구, 구.": "Sero, isa, dalawa, walo, anim, pito, siyam, siyam, siyam.",
 "번호는 한 자리씩 끊어 읽어요": "Binabasa nang isa-isa ang bawat digit ng numero",
-"전부 맞아요! 아홉 자리. 정말 잘하네요!": "Tama lahat! Siyam na digit. Ang galing mo!",
-"ពូកែ = 잘하다 · ទាំងអស់ = 전부": "ពូកែ = magaling · ទាំងអស់ = lahat",
 "고마워요! 오늘 저녁에 전화할게요.": "Salamat! Tatawagan kita mamayang gabi, ha.",
 "តេ = 전화하다(입말)": "តេ = tumawag sa telepono (pasalita)",
 "아, 저 전화는 절대 안 받아요. 텔레그램으로 메시지 보내요. 이 코드 찍으면 돼요.": "Ay, hindi ako sumasagot ng tawag kahit kailan. Mag-message ka na lang sa Telegram. I-scan mo itong code.",
@@ -287,5 +281,12 @@
 "ជាមួយខ្ញុំ = 나와 함께 · ម្តងទៀត = 한 번 더": "ជាមួយខ្ញុំ = kasama ko · ម្តងទៀត = isang beses pa",
 "…안 돼요. 내일은 제가 살게요. 그래야 돼요.": "...Hindi puwede. Ako naman ang manlilibre bukas, saka lang puwede.",
 "오늘 배운 អត់បានទេ 로 거절하는 척 · វិញ = (이번에는) 반대로, 바꿔서 · …ទើបបាន = …해야만 된다 · ប៉ាវ = 한턱내다": "Kunwari'y tumatanggi gamit ang natutuhan ngayong អត់បានទេ · វិញ = naman (kabaligtaran) · …ទើបបាន = puwede lang kung … · ប៉ាវ = manlibre",
-"아이": "Bata"
+"아이": "Bata",
+"ប្រាំបួន 9 = 5+4 · ម៉ាស៊ីនក្រឡុក = 믹서 · ឮខ្លាំងពេក = 소리가 너무 크다": "ប្រាំបួន 9 = 5+4 · ម៉ាស៊ីនក្រឡុក = blender · ឮខ្លាំងពេក = masyadong malakas ang tunog",
+"ពូកែ = 잘하다 · ទាំងអស់ = 전부 · នៅសល់…ទៀត = 아직 … 남았다 · ផ្ញើតាមសារ = 메시지로 보내다": "ពូកែ = magaling · ទាំងអស់ = lahat · នៅសល់…ទៀត = may natitira pang … · ផ្ញើតាមសារ = ipadala sa mensahe",
+"ស្តាប់អត់ឮ = (들으려 해도) 안 들리다 · ម្ដងទៀត = 한 번 더": "ស្តាប់អត់ឮ = hindi marinig (kahit pinakikinggan) · ម្ដងទៀត = isa pang beses",
+"공, 일, 이, 팔, 육, 칠, 구.": "Sero, isa, dalawa, walo, anim, pito, siyam.",
+"구. 뒤 숫자는 안 들렸어요. 제가 한 번 더 읽어 볼게요.": "Siyam. Hindi ko narinig ang mga kasunod na numero. Babasahin ko ulit, ha.",
+"맞아요. 이어서, 구... 아이고, 믹서 소리가 너무 커요!": "Tama. Ituloy natin: siyam... Naku, ang ingay masyado ng blender!",
+"전부 맞아요! 정말 잘하네요! 남은 두 자리는 제가 메시지로 보낼게요.": "Tama lahat! Ang galing mo! Ipapadala ko na lang sa mensahe ang natitirang dalawang digit."
 }

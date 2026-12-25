@@ -1,6 +1,6 @@
 {
 "files": {
-"dialogues/R1/essential/tv_01.json": "e702766ec75f",
+"dialogues/R1/essential/tv_01.json": "181150f561f3",
 "dialogues/R1/essential/tv_02.json": "916848e9d331",
 "dialogues/R1/essential/tv_03.json": "c014b56c72e4",
 "dialogues/R1/essential/tv_04.json": "ff931d0c1401",
@@ -181,5 +181,5 @@
 "i18n/vi.json": "ad76ea02d57f",
 "i18n/zh-Hant.json": "9fdb4bb46ef7"
 },
-"rev": 40
+"rev": 41
 }
