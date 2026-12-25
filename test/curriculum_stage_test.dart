@@ -49,7 +49,7 @@ void main() {
           'prep': [],
         });
     SharedPreferences.setMockInitialValues({
-      'th_curriculum_plan': plan(99, {
+      'km_curriculum_plan': plan(99, {
         1: ['r0_friends_a1', 'nope'],
         2: ['nope'],
         3: ['r0_friends_a2'],

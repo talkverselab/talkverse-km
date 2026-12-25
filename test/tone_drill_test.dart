@@ -35,15 +35,15 @@ PitchTrack fake(List<String> tones, {double baseHz = 180}) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('연습 기록: th_ 접두 키에 하루 한 번만 센다', () async {
-    SharedPreferences.setMockInitialValues({'th__migrated_v1': true});
+  test('연습 기록: km_ 접두 키에 하루 한 번만 센다', () async {
+    SharedPreferences.setMockInitialValues({'km__migrated_v1': true});
     expect(await PitchCoach.instance.days('วันนี้'), 0);
     await PitchCoach.instance.countPractice('วันนี้');
     await PitchCoach.instance.countPractice('วันนี้');
     expect(await PitchCoach.instance.days('วันนี้'), 1);
     final p = await SharedPreferences.getInstance();
     expect(p.containsKey('pitch_coach_days_v1'), isFalse);
-    expect((jsonDecode(p.getString('th_pitch_coach_days_v1')!) as Map)['วันนี้'], hasLength(1));
+    expect((jsonDecode(p.getString('km_pitch_coach_days_v1')!) as Map)['วันนี้'], hasLength(1));
   });
 
   test('자료: 조합 25 × 묶음 3 × 낱말 4, 낱말 성조는 성조 DB 그대로, 문장은 지금 회화 대사와 같고 기준 곡선이 있다', () async {

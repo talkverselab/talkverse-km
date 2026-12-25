@@ -111,21 +111,9 @@ class UiLang {
   /// 뜻풀이 묶음을 하나라도 받았는가 — 받은 뒤에만 번역 언어에서 한글 독음을 숨긴다.
   static bool get hasContent => _content;
 
-  /// 파일 이름에 이 언어 접두(`km_`) — 통합 앱에서 태국어·다른 언어 묶음과 서로 덮어쓰지 않게. 단독 앱의 옛 이름(`th_`, 빌드 11 까지)은 한 번 옮긴다.
-  /// 통합 앱에서는 옛 `th_` 파일을 옮기지 않는다(태국어 것일 수 있음).
-  static Future<File> _contentFile(String c) async {
-    final dir = (await getApplicationSupportDirectory()).path;
-    final f = File('$dir/${storePrefix}i18n_content_$c.json');
-    if (!embedded && !f.existsSync()) {
-      final old = File('$dir/th_i18n_content_$c.json');
-      if (old.existsSync()) {
-        try {
-          await old.rename(f.path);
-        } catch (_) {/* 못 옮기면 새로 받는다 */}
-      }
-    }
-    return f;
-  }
+  /// 파일 이름에 이 언어 접두(`km_`) — 통합 앱에서 태국어 묶음과 서로 덮어쓰지 않게. 단독 앱의 옛 이름(`th_`, 빌드 11 까지)은 한 번 옮긴다(통합 앱은 옮기지 않음).
+  static Future<File> _contentFile(String c) async =>
+      File(adoptLegacy((await getApplicationSupportDirectory()).path, 'th_i18n_content_$c.json', '${storePrefix}i18n_content_$c.json'));
 
   static Future<void> _loadContent({required bool fetch}) async {
     final c = <String, String>{};

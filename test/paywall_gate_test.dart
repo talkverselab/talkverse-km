@@ -11,7 +11,7 @@ import 'package:khmer_universe/services/dialogue_service.dart';
 void main() {
   testWidgets('잠금 경계와 이용권', (t) async {
     SharedPreferences.setMockInitialValues({
-      'th_curriculum_plan': json.encode({
+      'km_curriculum_plan': json.encode({
         'rev': 99,
         'freeSteps': 2,
         'freeSenseLevels': 5,
