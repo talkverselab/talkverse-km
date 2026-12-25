@@ -47,14 +47,14 @@ class _PrefixBundle extends AssetBundle {
 
 String? _dir;
 
-/// 이 언어 전용 기기 저장 폴더(Application Support/th). 통합 앱일 때만 쓴다 — 단독 앱은 예전 위치 그대로(옮기지 않음).
+/// 이 언어 전용 기기 저장 폴더(Application Support/km — 태국어앱 폴더 th 와 겹치지 않게). 통합 앱일 때만 쓴다 — 단독 앱은 예전 위치 그대로(옮기지 않음).
 Future<String> dataDir() async {
   if (_dir != null) return _dir!;
-  final d = Directory('${(await getApplicationSupportDirectory()).path}/th');
+  final d = Directory('${(await getApplicationSupportDirectory()).path}/km');
   if (!d.existsSync()) d.createSync(recursive: true);
   return _dir = d.path;
 }
 
-/// 기기 폴더 고르기: 통합 앱이면 Application Support/th/(name), 단독 앱이면 [legacy].
+/// 기기 폴더 고르기: 통합 앱이면 Application Support/km/(name), 단독 앱이면 [legacy].
 Future<String> storeDir(String name, Future<String> Function() legacy) async => embedded ? '${await dataDir()}/$name' : await legacy();
 
