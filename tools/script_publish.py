@@ -31,6 +31,9 @@ KHMER_READY = True
 # 문법 파트도 원고처럼 — 언어감각(2026-11-19) + 문법 코스·어말조사(사용자 지시 2026-11-23 「DB 업데이트하면서 업뎃되게」)
 GRAMMAR = ('sense_course', 'lessons', 'sfp')
 AI_NAME = re.compile(r'claude|grok|gemini|chatgpt|openai', re.I)
+# 녹음된 줄의 대사를 고쳤지만 아직 다시 녹음하지 않은 편 — 서버에는 옛 판을 그대로 둔다(옛 앱이 새 글에 옛 소리를 붙이지 않게, uk 12-25).
+# 한 줄에 편 id 하나(또는 「i18n/」처럼 / 로 끝나는 폴더). 다시 녹음해 음성을 올리면 그 편을 지우고 --publish.
+HOLD = ROOT / 'tools/script_hold.txt'
 
 
 def current():
@@ -85,6 +88,12 @@ def main():
         print(f'rev {base["rev"]} — 파일 {len(now)} 전부 올림')
         return
     old = base['files']
+    hold = {l.strip() for l in HOLD.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')} if HOLD.exists() else set()
+    held = [p for p in now if (Path(p).stem in hold or any(h.endswith('/') and p.startswith(h) for h in hold)) and p in old and old[p] != now[p]]
+    for p in held:
+        now[p] = old[p]  # 올리지 않고 서버 판(목록 해시)을 그대로
+    if held:
+        print(f'  녹음 기다림 — 안 올림 {len(held)}편 (tools/script_hold.txt)')
     chg = sorted(p for p in now if p in old and old[p] != now[p])
     add = sorted(p for p in now if p not in old)
     rem = sorted(p for p in old if p not in now)
