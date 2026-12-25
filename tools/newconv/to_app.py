@@ -7,7 +7,7 @@
   L2(l2_lv)는 love, L1 은 제목·장면의 낱말로 고른다(DOM_KEYS, 안 걸리면 life).
 · 무료 = L1 앞 절반, L2·L3 는 주제마다 앞 한 편(NOTICES 12-03, 라오어앱과 같은 규칙).
 · 턴 칸 이름 th 는 태국어앱 코드가 읽는 자리라 그대로 둔다(내용은 크메르어). rd(한글 독음)·lemmas 는 비워 둔다(독음 규칙·낱말 목록이 생긴 뒤).
-· 통째 표현(+ 줄)은 그 표현이 처음 나오는 턴의 note 에 「크메르어 = 뜻 · 언제 쓰는지」로 싣는다. 대사에서 못 찾으면 마지막 턴에.
+· 통째 표현(+ 줄)은 그 표현이 처음 나오는 턴의 note 에 「크메르어 = 뜻 · 언제 쓰는지」로 싣는다. 대사에서 못 찾으면 멈춘다(아무 줄에나 달지 않는다).
 · B 의 성별(f/m)은 편의 speaker_gender 에 싣는다. 글쓴이 표시(written_by)·줄 출처(draft·gemini)는 싣지 않는다(공개 저장소).
 · 원고 기준표 assets/data/script_rev.json 은 지금 파일로 다시 찍는다(rev 는 그대로, 서버에는 아무것도 올리지 않는다 — 올리기는 tools/script_publish.py).
 """
@@ -52,12 +52,24 @@ def domain(e):
     return 'life'
 
 
-def core(x):
-    """통째 표현에서 찾을 글자만 — 괄호·…·/ 뒤는 버린다."""
-    return re.split(r'…|\.\.\.|[/(]', x)[0].strip()
+def _norm(x):
+    """견줄 때는 빈칸·문장부호를 버리고 ្ដ/្ត 두 철자를 같게 본다."""
+    return re.sub(r'[\s\u200b\u200c។៕៖?!,.«»"]', '', x).replace('\u17d2\u178a', '\u17d2\u178f')
+
+
+def find_turn(km, turns):
+    """통째 표현이 실제로 들어 있는 첫 턴. 「…」 자리에는 다른 말이 끼고, / 는 둘 중 하나, 괄호는 버린다. 없으면 None.
+    「…」 자리가 비지 않은 줄을 먼저 고른다(ហៅ…ថា… → ហៅស្រី…ថា 가 ហៅថា 보다 먼저)."""
+    alts = [[re.escape(_norm(x)) for x in re.split(r'…|\.\.\.', a) if _norm(x)] for a in re.sub(r'\([^)]*\)', '', km).split('/')]
+    for gap in ('.+?', '.*?'):
+        for t in turns:
+            if any(a and re.search(gap.join(a), _norm(t['th'])) for a in alts): return t
+    return None
 
 
 def main():
+    lost = [f'{e["id"]}: {c[0]}' for _, name in FILES for e in episodes(name) for c in e['chunks'] if not find_turn(c[0], [{'th': t[1]} for t in e['turns']])]
+    if lost: raise SystemExit('표현이 대사에 없음 — 아무것도 쓰지 않음\n' + '\n'.join(lost))
     for d in glob.glob(f'{OUT}/R[0-4]'): shutil.rmtree(d)
     total, per, free_n, ids = 0, {}, 0, {'l1': [], 'l2': [], 'l3': []}
     seen = {'l1': {}, 'l2': {}, 'l3': {}}
@@ -71,7 +83,8 @@ def main():
                      for i, t in enumerate(e['turns'], 1)]
             for km, ko, use in e['chunks']:
                 note = f'{km} = {ko} · {use}'
-                hit = next((t for t in turns if core(km) and core(km) in t['th']), turns[-1])
+                hit = find_turn(km, turns)
+                if hit is None: raise SystemExit(f'{e["id"]}: 표현이 어느 줄에도 없음 — {km}')  # 엉뚱한 줄에 달지 않는다(uk 12-26)
                 hit['note'] = (hit['note'] + '\n' if hit['note'] else '') + note
             j = {'id': e['id'], 'region': REGION[lv], 'island': dom, 'kind': 'short' if lv == 'l1' else 'long', 'purpose': [dom], 'domain': [dom],
                  'title': e['title'], 'emoji': EMOJIS.get(e['id'], EMOJI[dom]), 'scene': e['scene'], 'where': '', 'speakers': {'A': '{name}', 'B': e['b']},
