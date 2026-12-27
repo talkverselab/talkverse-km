@@ -2,6 +2,37 @@
 
 _2026-12-08 새 세션(맥미니6 제어 세션이 만듦, 사용자 지시 「타갈로그어 캄보디아어 세션 추가 … 저장소 새로 만들기 깃새로 만들기」). 12-08 사용자 결정: 소수언어 수준 · 라오어앱 복제 · 첫 빌드를 Zealot 과 TestFlight 에 올림._
 
+## ▶ 12-27 인계 — 미얀마어 세션이 이어받음 (uk 가 전한 사용자 결정: 미얀마어·필리핀어·크메르어·몽골어 코드를 한 벌로, 중심은 미얀마어)
+합칠 때 볼 것은 **`MERGE_ANSWERS.md`**(특히 0절: 서명·저장 열쇠). 스토어 앱(번들 ID·상품)은 따로 둔다. 이 세션은 인계 뒤 uk 가 닫는다.
+
+**지금 상태**: 하던 일 없음. 커밋 안 된 것 없음(이 인계 글까지 푸시). 서버 원고 rev 43. 안드로이드 빌드 12 · TestFlight 2612251829(둘 다 f907f59). 마지막 검사(e1337ac): 시험 65개 통과, analyze 오류·경고 0(참고 58). 실제 기기 확인·원어민 확인은 없음.
+
+**기다리는 일**
+1. 다음 빌드(안드로이드·아이폰): 사용자가 말할 때만. 빌드 12 뒤에 고친 것이 많다(MERGE_ANSWERS 5절). 빌드 뒤 tv_06 이름표가 「아이」로 나오는지 볼 것.
+2. 26편 다시 녹음(PC 가 다시 열린 뒤): 줄 목록 `~/talkverse/READY/rerecord/km.tsv`, 끝난 편을 `tools/script_hold.txt` 에서 빼고 올림.
+3. APK 12·IPA 를 PC 에 백업(PC 가 다시 열린 뒤). IPA 는 `~/logs/rc/km_resume_20261225/ios/`.
+4. 자주 쓰는 짧은 문장 49개를 크메르어로 새로 만들기(사용자 결정 「크메르어로 새로 만듦」, 원고는 Fable, 메뉴는 닫아 둠).
+
+**남은 일(정해진 때 없음)**: 낱말에 엉뚱한 그림이 붙는 코드 2곳(`art_service.dart` `_byRank`·`urlInText`, uk 공지 12-26 — 낱말 그림이 0장이라 지금은 영향 없음, 사용자에게 고칠지 물었고 답 전에 합치기로 바뀜) · 화면 언어 목록에서 km 을 빼고 태국어 넣기 · 한글 독음 · 여자판 대사 · 장면 그림(160편 가운데 18편만) · 낱말 그림 · 글자 메뉴 · 필수 10편 음성 · 아이폰 PrivacyInfo.
+
+**자주 쓰는 명령**
+- 검사: `flutter analyze` · `flutter test`(약 1분) · 화면 문구 `python3 ~/talkverse-uk/tools/i18n_server_diff.py`(0 이어야 함)
+- 회화·화면 문구 올리기: `python3 tools/script_publish.py`(미리 보기) → `--publish`. 「빠짐」이 1 이상이면 uk 에 먼저. AI 이름이 든 파일은 거절된다.
+- 뜻풀이 번역 올리기: `data/i18n/content_tr/<코드>/*.json` 고침 → `python3 tools/i18n/pack_content.py`(미리 보기) → `--upload`
+- 낱말: `data/cliff/km_words_final.tsv` 고침 → `python3 tools/cliff/to_app.py`. 뜻을 바꾸면 19개 언어 `cliff.json` 에 새 열쇠를 더하고 옛 열쇠는 남김.
+- 회화: `data/newconv/review/*.txt` 고침 → `/usr/bin/python3 tools/newconv/to_app.py` → `tools/i18n/notes_tr.py` → 뜻풀이 올리기. 필수 10편은 `assets/data/dialogues/R1/essential/` 을 직접.
+- 빌드(뒤에서 돌림): `~/talkverse/READY/build_turn.sh km flutter build apk --release` → `~/bin/zealot-upload build/app/outputs/flutter-apk/app-release.apk "크메르어유니버스" -c "<한 줄>"` → `BUILD_DONE.tsv` 에 한 줄. 아이폰 `~/talkverse/READY/build_turn.sh km bash tools/ios_release.sh`(먼저 성공 판정을 고칠 것).
+- 올리기 전에는 서버 지금 판을 받아 두고, 올린 뒤 되읽어 견준다. 이전 판들은 `~/logs/rc/km_resume_20261225/` · `km_resume_20261226_notes/` · `km_resume_20261226_wordfix4/`.
+
+**사용자가 정해 둔 것**
+- 서버 km 자리 올리기는 묻지 않아도 됨(12-08). 서버 파일 지우기는 안 함.
+- 빌드는 시킬 때만, Zealot 과 TestFlight 까지만. 심사 제출은 안 함.
+- 코드·번역·검수는 Opus 5.6, 새 기능·메뉴 기획과 필수 회화 원고는 Fable.
+- 절벽 순위는 구어를 더 친 것(balanced). 거친 말은 단어 카드에서 뺌, 틀린 것은 모두 고침. 이름 조각·활용형은 그대로 둠.
+- 필수 1편 전화번호는 끝자리를 말하지 않음. 문화 점검은 「상+중」을 고침, 장소는 이름만 바꿈.
+- 결정이 필요하면 고르는 방식으로 묻고 알림을 보냄.
+- 서명 키를 새로 만들지 않음. 공개 저장소라 비밀 값·개인 정보·책 본문·말뭉치를 넣지 않음.
+
 ## ✅ 12-26 단어장 이상 낱말 넷째 회 (uk READY/WORDFIX4_20261226)
 - 지적 1개: ឆ្នោត 「복권」 → 「투표용지, 표, 복권」 + 19개 언어(서버에 올림, 옛 열쇠 「복권」도 같은 번역으로 남김). 한국어 뜻은 다음 빌드부터. 뺀 낱말 없음. 원어민 확인 없음.
 - 서버 이전 판 `~/logs/rc/km_resume_20261226_wordfix4/i18n_content_before/`.
