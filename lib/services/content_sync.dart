@@ -307,7 +307,7 @@ class ContentSync {
       req.headers.set(HttpHeaders.userAgentHeader, _ua);
       final res = await req.close().timeout(const Duration(seconds: 12));
       if (res.statusCode != 200) return null;
-      return await res.transform(utf8.decoder).join();
+      return await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 20));
     } finally {
       client.close(force: true);
     }
